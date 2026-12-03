@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>晶石・金塊 計算＆お小遣い帳 | LAST WAR</title>
 <style>
 :root{--accent:#7655c7;--soft:#f1ecfb;--bg:#f7f8fb;--ink:#263046;--muted:#788097;--line:#e8eaf1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}header{background:white;border-bottom:1px solid var(--line)}.head{max-width:1100px;margin:auto;padding:19px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px}.logo{background:var(--soft);padding:10px;border-radius:14px;font-size:25px}.tiny{font-size:12px;color:var(--muted)}.theme{padding:9px;background:var(--soft);color:var(--accent)}.wrap{max-width:1100px;margin:auto;padding:24px 24px 90px}nav{display:flex;gap:8px;margin:0 0 24px;overflow:auto}nav button{background:white;color:var(--muted);padding:12px 18px;white-space:nowrap;border:1px solid var(--line)}nav button.active{background:var(--accent);color:white;border-color:var(--accent)}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 16px}h3{margin:0;font-size:15px}p{margin:6px 0;color:var(--muted)}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}.badge{background:var(--soft);color:var(--accent);font-weight:700;border-radius:20px;padding:6px 12px;font-size:12px;white-space:nowrap}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px #27335006}.hero{background:linear-gradient(125deg,var(--accent),#423477);color:white;border:0;position:relative;overflow:hidden}.hero:after{content:'◆';position:absolute;right:-8px;top:-75px;font-size:260px;opacity:.09;pointer-events:none}.hero p{color:#fffD}.balance{font-weight:850;font-size:40px;letter-spacing:-1px;margin:5px 0 13px}.balance span{font-size:20px}.hero .split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff44;padding-top:14px;gap:10px}.split b{font-size:21px;display:block}.blue{color:#50a1ce}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row .label{display:flex;align-items:center;gap:10px}.icon{width:40px;height:40px;display:grid;place-items:center;background:var(--soft);border-radius:12px;font-size:20px;flex:none}.money{font-weight:800;white-space:nowrap}.plus{color:#258a70}.minus{color:#b85b76}.primary{background:var(--accent);color:white;padding:12px 16px}.secondary{background:var(--soft);color:var(--accent);padding:11px 14px}.full{width:100%;margin-top:12px}.progress{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--accent);border-radius:9px}.field{display:grid;gap:6px;margin:12px 0}label{font-weight:700;font-size:13px}input,select{width:100%;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.store{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.item{border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden;display:flex;flex-direction:column}.itemtop{padding:15px 10px;text-align:center;background:linear-gradient(155deg,#fffaf0,#f6f1ff)}.itemicon{width:72px;height:72px;margin:11px auto;display:grid;place-items:center;border-radius:14px;background:#ffffffbb;font-size:37px;box-shadow:0 3px 8px #49306c14}.item h3{min-height:44px;display:grid;place-items:center}.itembody{padding:12px;flex:1;display:flex;flex-direction:column;gap:8px}.counter{display:flex;justify-content:center;align-items:center;gap:8px}.counter button{width:34px;height:34px;background:var(--soft);color:var(--accent);font-size:19px}.counter b{min-width:26px;text-align:center}.totalbar{position:sticky;bottom:12px;background:white;border:1px solid var(--line);box-shadow:0 7px 30px #25334220;border-radius:18px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2;margin-top:18px}.empty{padding:25px;text-align:center;color:var(--muted)}.pill{border-radius:20px;background:var(--soft);color:var(--accent);padding:5px 10px;font-size:12px}.danger{color:#b64053;background:#fcecf0;padding:7px 11px}.notice{background:var(--soft);padding:14px;border-radius:12px;color:var(--ink);margin-top:12px}.stat{font-size:25px;font-weight:850}.muted{color:var(--muted)}.swatches{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:46px;height:46px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px var(--line)}.hidden{display:none!important}.footer{text-align:center;padding:10px;font-size:12px;color:var(--muted)}@media(max-width:700px){.wrap{padding:18px 14px 90px}.head{padding:13px 15px}.grid{grid-template-columns:1fr;gap:0}.card{padding:17px}.store{grid-template-columns:repeat(2,1fr);gap:10px}.itemtop{padding:10px 7px}.item h3{font-size:13px}.itembody{padding:10px}.balance{font-size:36px}nav{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0; margin-bottom:15px;gap:5px}nav button{flex:1;padding:10px 8px;font-size:12px}.title h1{font-size:22px}.totalbar{bottom:6px;flex-wrap:wrap}.totalbar button{flex:1}.pair{gap:8px}}
-</style></head><body><header><div class="head"><div class="brand"><div class="logo">💎</div><div class="brand-copy">晶石・金塊<span>計算＆お小遣い帳</span><small>LAST WAR</small></div></div><button class="theme" onclick="go('settings')">🎨 設定</button></div></header><div class="wrap"><div id="mode-toggle"></div><nav id="nav"></nav><main id="main"></main><div class="footer">非公式ファンツール · データはこの端末に保存</div></div>
+</style></head><body><header><div class="head"><div class="brand"><div class="logo">💎</div><div class="brand-copy">晶石・金塊<span>計算＆お小遣い帳</span><small>LAST WAR</small></div></div><button class="theme" onclick="go('settings')">🎨 設定</button></div></header><div class="wrap"><div id="language-toggle"></div><div id="mode-toggle"></div><nav id="nav"></nav><main id="main"></main><div class="footer">非公式ファンツール · データはこの端末に保存</div></div>
 <script>
 const items=[['gold','金塊','🪙',5000,24,500],['weekly','週間配達一括交換券','🎟️',20000,2,1],['high','高級パス交換券','🎫',5000,4,1],['special','特級パス交換券','🧧',20000,2,1],['silver','銀塊','🔘',5000,50,5000],['war','戦争準備パック交換券','🏷️',5000,20,1],['diamond','100ダイヤ','🔴',500,80,100],['speed','1時間加速','⏩',2000,100,1,'blue']];
 const sources=['毎日工場','晶石ボス討伐報酬','晶石ボスダメージ報酬','VS対決報酬','運営からの配布（臨時収入）','その他'];const sourceIcons=['🏭','🏆','💥','⚔️','🎁','➕'];
@@ -204,14 +204,14 @@ render();
 </style><script>
 function openGoalPath(kind){if(kind==='custom'){editWish(null);return}let target=kind==='save'||kind==='conditions'?'conditions':kind==='presets'?'free-presets':'gold-product-choice';openPanels[target]=true;render();let el=document.getElementById('anchor-'+target);if(el?.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function goalChoice(icon,title,desc,kind){return `<button class="goal-choice" onclick="openGoalPath('${kind}')"><span>${icon}</span><strong>${title}</strong><small>${desc}</small></button>`}
-function wishListRows(p){return gp.wishes.map((w,j)=>{let st=p.statuses[j],x=catalogItem(w.productId);let desc=resources.filter(i=>int(w.needs[i[0]])>0).map(i=>`${esc(i[1])} ${fmt(w.needs[i[0]])}${countLabel(i)} <span class="tiny">（月MAX ${fmt(monthlyMax(i))}${countLabel(i)}）</span>`).join(' ・ ');return `<div class="wishrow">${x?catalogIcon(x):''}<div><h3>${j+1}. ${esc(w.name)}</h3>${x?`<div class="tiny">購入済み ${catalogBought(w)}/${w.quantity}回 ・ 残り ${catalogPending(w)}回</div>`:''}<p>${desc||(x?'購入目標達成':'必要数未設定')}</p><span class="pill">${st?.status||''}</span></div><button class="secondary" onclick="editWish(${w.id})">編集</button></div>`}).join('')||'<div class="goal-empty"><strong>まだ欲しいものはありません</strong>上の目的から選んで登録しましょう。</div>'}
+function wishListRows(p){return gp.wishes.map((w,j)=>{let st=p.statuses[j],x=catalogItem(w.productId);let desc=resources.filter(i=>int(w.needs[i[0]])>0).map(i=>`${esc(i[1])} ${fmt(w.needs[i[0]])}${countLabel(i)} <span class="tiny">（月MAX ${fmt(monthlyMax(i))}${countLabel(i)}）</span>`).join(' ・ ');return `<div class="wishrow">${x?catalogIcon(x):''}<div><h3 ${!x&&!w.presetKey?'data-no-translate':''}>${j+1}. ${esc(w.name)}</h3>${x?`<div class="tiny">購入済み ${catalogBought(w)}/${w.quantity}回 ・ 残り ${catalogPending(w)}回</div>`:''}<p>${desc||(x?'購入目標達成':'必要数未設定')}</p><span class="pill">${st?.status||''}</span></div><button class="secondary" onclick="editWish(${w.id})">編集</button></div>`}).join('')||'<div class="goal-empty"><strong>まだ欲しいものはありません</strong>上の目的から選んで登録しましょう。</div>'}
 function newRecommendation(p){let q=recommendedGoldPurchases(),crystalRows=resources.filter(i=>p.chosen[i[0]]>0),goldRows=goldCatalog.filter(x=>q[x.id]);return `<div class="card"><h2>③ おすすめの交換・購入</h2>${helpRecommendations}${crystalRows.map(i=>`<div class="recommend-row">${productImage(i)}<div><h3>${esc(i[1])} × ${p.chosen[i[0]]}回</h3><p class="tiny">入手 ${fmt(p.chosen[i[0]]*i[5])}${countLabel(i)}</p></div><b>💎 ${fmt(p.chosen[i[0]]*i[3])}</b></div>`).join('')}${goldRows.length?`<h3 class="gold-catalog-title">金塊で購入する商品（今週）</h3>${goldRows.map(x=>`<div class="recommend-row">${catalogIcon(x)}<div><h3>${esc(x.name)} × ${q[x.id]}回</h3></div><b>${goldToken()} ${fmt(q[x.id]*x.price)}</b></div>`).join('')}`:''}${!crystalRows.length&&!goldRows.length?'<p>目標を追加するとここにおすすめが表示されます。</p>':`<button class="primary full" onclick="recordRecommendation()">おすすめを交換記録に入力</button><p class="tiny">実際に交換・購入したものだけ確定してください。</p>`}</div>`}
 compactPlan=function(){let p=makePlan(),bad=p.shortage>0||p.capped>0,has=gp.wishes.length>0;let headline=!has?'これから何を交換する？':p.capped?'⚠️ 交換上限を超えています':p.shortage?'⚠️ 晶石が不足しています':'✅ 交換できる見込み';let summary=!has?'まずは目的を選びましょう':p.shortage?`不足 ${fmt(p.shortage)} 晶石`:p.capped?'一部は来月に持ち越し':`余り ${fmt(p.surplus)} 晶石`;let g=goldBreakdown();return heading('今月の計画','欲しいもの・貯めたい量から自動計算。')+`<div class="compact-status ${bad?'warning':''}"><p>今月の交換見込み</p><h2>${headline}</h2><div style="font-size:19px;font-weight:750">${summary}</div><p class="tiny">必要 ${fmt(p.cost)} ・使える ${fmt(p.budget)}（貯金目標を除く）</p></div>${helpOverview}<div class="card"><p class="step-kicker">STEP 01</p><h2 class="goal-section-title">今持っているものを入力</h2><p>最初にゲーム内の所持数を設定しよう。</p><div class="balance-mini"><div><p>💎 所持晶石</p><b>${fmt(bal())}</b></div><div><p>${goldToken()} 所持金塊</p><b>${fmt(g.total)}</b></div></div>${paidSummary()}<div class="pair"><button class="primary" onclick="openGoalPath('conditions')">晶石・条件を入力</button><button class="secondary" onclick="go('inventory')">手持ち素材を入力</button></div></div><div id="anchor-conditions" class="goal-nav-anchor">${fold('conditions','⚙️ 晶石の条件・貯金目標',`収入見込み ${fmt(gp.rate)}/日 ｜ 貯金 ${fmt(s.reserve)}`,amountInput('現在持っている晶石',bal(),'setBalance(this.value)')+dailyIncomePanel()+amountInput('月末に残しておきたい晶石',s.reserve,'setReserve(this.value)')+'<p class="tiny">残り日数は自動計算。</p>')}</div><div class="card"><p class="step-kicker">STEP 02</p><h2 class="goal-section-title">今月は何をしたい？</h2><p>自分の目的に近いものを選んでね。</p><div class="goal-choices">${goalChoice('🎁','おすすめから選ぶ','迷ったら無課金向けプラン','presets')}${goalChoice('🛍️','商品を選んで買いたい','月間・週間配達やパック','products')}${goalChoice('🏰','自分で目標を決める','基地・パス・素材など','custom')}${goalChoice('🐾','今月は節約・貯金したい','残したい晶石数を設定','save')}</div></div><div id="anchor-free-presets" class="goal-nav-anchor">${presetPanel()}</div><div id="anchor-gold-product-choice" class="goal-nav-anchor">${fold('gold-product-choice','🛍️ 金塊で購入したい商品','今週のおすすめ・月間・週間配達',catalogSections('wish'))}</div><div class="card"><h2>🎯 欲しいものリスト</h2>${helpWishes}${wishListRows(p)}<button class="secondary full" onclick="editWish(null)">＋ 自分で欲しいものを追加</button></div>${fold('limits','交換所の月間MAX一覧','全商品・今月の残り回数',limitsList())}${fold('materials','必要素材の内訳','必要・所持・不足・交換回数',materialsList(p))}${newRecommendation(p)}`};
 // 月ごとに収支を確認できる、お小遣い帳風の履歴。
 let ledgerMonth=month();
 function selectLedgerMonth(v){if(/^\d{4}-\d{2}$/.test(v))ledgerMonth=v;render()}
 function selectLedgerFilter(v){filter=v;render()}
-function ledgerEntry(r){let i=items.find(i=>i[0]===r.item),x=catalogItem(r.productId),isIn=r.type==='in',isGold=r.currency==='gold',kind=isIn?'晶石の収入':isGold?'金塊で購入':'晶石で交換',picture=x?catalogIcon(x):i?productImage(i):crystalIcon('pink');let extra=i&&r.type==='out'?`・ ${fmt(r.count*i[5])}${countLabel(i)}入手`:'';return `<div class="ledger-txn"><div class="ledger-txn-icon">${picture}</div><div><div class="ledger-txn-name">${esc(r.name)} ${r.count?'×'+r.count+'回':''}</div><div class="ledger-txn-sub">${kind}${extra}</div>${r.note?`<div class="ledger-txn-sub">メモ：${esc(r.note)}</div>`:''}</div><div class="ledger-txn-amount ${isIn?'income-tile':isGold?'gold-tile':'expense-tile'}">${isGold?goldToken():crystalIcon('pink')} ${isIn?'＋':'−'}${fmt(r.amount)}<button onclick="del(${r.id})" aria-label="この記録を削除">削除</button></div></div>`}
+function ledgerEntry(r){let i=items.find(i=>i[0]===r.item),x=catalogItem(r.productId),isIn=r.type==='in',isGold=r.currency==='gold',kind=isIn?'晶石の収入':isGold?'金塊で購入':'晶石で交換',picture=x?catalogIcon(x):i?productImage(i):crystalIcon('pink');let extra=i&&r.type==='out'?`・ ${fmt(r.count*i[5])}${countLabel(i)}入手`:'';return `<div class="ledger-txn"><div class="ledger-txn-icon">${picture}</div><div><div class="ledger-txn-name">${esc(r.name)} ${r.count?'×'+r.count+'回':''}</div><div class="ledger-txn-sub">${kind}${extra}</div>${r.note?`<div class="ledger-txn-sub">メモ：<span data-no-translate>${esc(r.note)}</span></div>`:''}</div><div class="ledger-txn-amount ${isIn?'income-tile':isGold?'gold-tile':'expense-tile'}">${isGold?goldToken():crystalIcon('pink')} ${isIn?'＋':'−'}${fmt(r.amount)}<button onclick="del(${r.id})" aria-label="この記録を削除">削除</button></div></div>`}
 ledger=function(){let m=s.records.filter(r=>typeof r.date==='string'&&r.date.startsWith(ledgerMonth)&&r.currency!=='blue'),ins=m.filter(r=>r.type==='in'&&r.currency==='pink').reduce((n,r)=>n+r.amount,0),outs=m.filter(r=>r.type==='out'&&r.currency==='pink').reduce((n,r)=>n+r.amount,0),goldIn=m.filter(r=>r.type==='out'&&r.currency==='pink'&&r.item==='gold').reduce((n,r)=>n+int(r.count)*500,0),goldOut=m.filter(r=>r.type==='out'&&r.currency==='gold').reduce((n,r)=>n+r.amount,0);let rs=m.filter(r=>filter==='all'||r.type===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);let last=null,rows=rs.map(r=>{let date=last!==r.date?`<div class="ledger-date">${esc(r.date.replaceAll('-','/'))}</div>`:'';last=r.date;return date+ledgerEntry(r)}).join('');return heading('お小遣い帳','入った晶石・使った晶石と金塊をまとめて確認。')+`<div class="card ledger-top"><p>現在の残高</p><div class="ledger-bals"><div><div class="tiny">💎 晶石</div><strong>${fmt(bal())}</strong></div><div><div class="tiny">${goldToken()} 金塊</div><strong>${fmt(holdings().gold)}</strong></div></div></div><div class="ledger-actions"><button class="ledger-action in" onclick="go('income')"><span class="action-icon">＋</span><strong>晶石をもらった</strong><small>収入を記録する</small></button><button class="ledger-action out" onclick="prepareExchange()"><span class="action-icon">−</span><strong>交換・購入した</strong><small>支出を記録する</small></button></div>${helpLedger}<div class="card"><div class="ledger-month-control"><h2>月間収支</h2><input class="ledger-date-input" type="month" aria-label="表示する月" value="${ledgerMonth}" onchange="selectLedgerMonth(this.value)"></div><div class="month-overview"><div><p>晶石の収入</p><b class="income-tile">＋${fmt(ins)}</b></div><div><p>晶石の支出</p><b class="expense-tile">−${fmt(outs)}</b></div><div><p>金塊の交換入手</p><b class="gold-tile">＋${fmt(goldIn)}</b></div><div><p>金塊の購入支出</p><b class="gold-tile">−${fmt(goldOut)}</b></div></div><div class="ledger-net"><span>晶石の収支</span><b class="${ins-outs<0?'expense-tile':'income-tile'}">${ins-outs>=0?'＋':'−'}${fmt(Math.abs(ins-outs))}</b></div><p class="ledger-summary-note">金塊は晶石とは別に集計。課金等の金塊は手持ち素材に入力できます。</p></div><div class="card"><div class="row"><h2 style="margin:0">記録一覧</h2><span class="tiny">${rs.length}件</span></div><div class="ledger-filter">${[['all','すべて'],['in','収入'],['out','支出']].map(([v,t])=>`<button class="${filter===v?'active':''}" onclick="selectLedgerFilter('${v}')">${t}</button>`).join('')}</div>${rows||'<div class="ledger-empty"><span>📒</span>この月の記録はまだありません。<br>上のボタンから記録を追加できます。</div>'}</div>`};
 // 記録直後は対象月・全種別に切り替えて、新しい記録をすぐ確認できるようにする。
 const ledgerPurchaseBefore=purchase;purchase=function(){let date=exchangeDate,n=s.records.length;ledgerPurchaseBefore();if(s.records.length>n&&page==='ledger'){ledgerMonth=date.slice(0,7);filter='all';render()}};
@@ -253,5 +253,398 @@ function easyIncome(){return heading('晶石をもらった','実際にもらっ
 function easyLedger(){let m=s.records.filter(r=>r.currency!=='blue'&&r.date?.startsWith(ledgerMonth)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);let last=null,rows=m.map(r=>{let date=last!==r.date?`<div class="ledger-date">${esc(r.date.replaceAll('-','/'))}</div>`:'';last=r.date;return date+ledgerEntry(r)}).join('');return heading('お小遣い帳','記録した内容を確認できます。')+easyProgress(3)+easyBalanceCard()+`<div class="card"><button class="primary easy-large" onclick="go('income')">＋ 晶石をもらった</button><button class="secondary easy-large" onclick="easyOpenShop()">🛒 交換・購入した</button></div><div class="card"><div class="ledger-month-control"><h2>記録一覧</h2><input type="month" class="ledger-date-input" aria-label="表示する月" value="${ledgerMonth}" onchange="selectLedgerMonth(this.value)"></div>${rows||'<div class="ledger-empty"><span>📒</span>まだ記録がありません。</div>'}<button class="secondary easy-large" onclick="switchUiMode('detail')">詳しい月間収支を見る</button></div>`}
 openPanels['easy-crystal-store']=true;
 const renderBeforeMode=render;render=function(){let toggle=document.getElementById('mode-toggle');if(toggle)toggle.innerHTML=modeSwitcher();if(s.uiMode!=='easy'||!['home','shop','ledger','income','easyBalance'].includes(page)){renderBeforeMode();return}normalizeDailyPlan();theme();let active=page==='income'?'ledger':page==='easyBalance'?'home':page;document.getElementById('nav').innerHTML=[['home','① プラン'],['shop','② 交換'],['ledger','③ 記録']].map(([p,t])=>`<button class="${active===p?'active':''}" onclick="go('${p}')">${t}</button>`).join('');document.getElementById('main').innerHTML=({home:easyHome,shop:easyShop,ledger:easyLedger,income:easyIncome,easyBalance:easyBalancePage}[page])();const logo=document.querySelector('.logo');if(logo)logo.innerHTML=crystalIcon()};
+render();
+</script><style>
+.lang-switch{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin:0 0 10px}.lang-switch button{background:white;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px;font-weight:750;white-space:nowrap}.lang-switch button.active{background:var(--soft);color:var(--accent);border-color:var(--accent)}html[lang=en] .brand-copy{font-size:17px}html[lang=en] .brand-copy span{font-size:12px}html[lang=en] .shopname,html[lang=en] .gold-store-row .shopname{font-size:13px}html[lang=en] .goal-choice strong{font-size:13px}html[lang=en] .mode-switch button{font-size:12px}html[lang=en] .easy-choice strong{font-size:15px}html[lang=en] .ledger-action strong{font-size:13px}.brand-copy{overflow-wrap:anywhere}@media(max-width:350px){.lang-switch{justify-content:center}.lang-switch button{padding:7px 6px;font-size:11px}}
+</style><script>
+// 翻訳は表示だけに適用。商品ID、数量、設定、履歴、入力値は言語間で共通。
+const i18nRows=`
+晶石・金塊 計算＆お小遣い帳の使い方|How to use the Crystal & Gold Wallet|수정·금괴 계산 가계부 사용법
+晶石・金塊 計算＆お小遣い帳は、欲しいアイテムの交換計画を作り、実際の交換を記録するための無料ツールです。|Plan item exchanges and keep a record of actual purchases with this free tool.|원하는 아이템의 교환 계획과 실제 교환 기록을 관리하는 무료 도구입니다.
+晶石・金塊 計算＆お小遣い帳|Crystal & Gold Wallet|수정·금괴 계산 가계부
+晶石・金塊|Crystals & Gold|수정·금괴
+計算＆お小遣い帳|Calculator & Ledger|계산 & 가계부
+非公式ファンツール · データはこの端末に保存|Unofficial fan tool · Data saved on this device|비공식 팬 도구 · 이 기기에 데이터 저장
+しっかり計算|Full Calculator|상세 계산
+かんたんモード|Easy Mode|간편 모드
+かんたん|Easy Mode|간편 모드
+設定|Settings|설정
+今月の計画|Monthly Plan|이번 달 계획
+欲しいもの・貯めたい量から自動計算。|Plan what to buy and how much to save.|원하는 아이템과 저축 목표에서 자동 계산합니다.
+今月の交換見込み|Monthly Exchange Forecast|이번 달 교환 전망
+これから何を交換する？|What would you like to exchange?|무엇을 교환할까요?
+まずは目的を選びましょう|Choose your goal first|먼저 목표를 선택하세요
+交換上限を超えています|Exchange limit exceeded|교환 한도 초과
+晶石が不足しています|Not enough crystals|수정이 부족합니다
+交換できる見込み|Your plan is affordable|교환 가능 예상
+一部は来月に持ち越し|Some items must wait until next month|일부는 다음 달로 이월
+貯金目標を除く|excluding savings target|저축 목표 제외
+初めての方へ|First time here?|처음 이용하시나요?
+欲しいもの、持っている素材、晶石の条件を登録。月末までに交換できるか自動計算します。|Enter your wishes, materials and crystal income to see what you can exchange this month.|원하는 아이템, 보유 재료, 수정 조건을 입력하면 월말까지 교환 가능 여부를 계산합니다.
+ゲーム内で交換した品物を＋／−で選び、実際に使った晶石を記録します。|Use +/− to select items exchanged in game and record the crystals spent.|게임에서 교환한 품목을 +/−로 선택해 실제 사용한 수정을 기록합니다.
+収入・支出・残高を確認。受け取った晶石もここから記録できます。|Check income, expenses and balances. Record crystals received here too.|수입, 지출, 잔액을 확인하고 받은 수정도 기록합니다.
+入力例|Example|입력 예시
+まず所持晶石を入力して、欲しいパスを登録 → おすすめの交換を確認 → ゲーム内で交換したら記録。|Enter your crystal balance, add your desired passes, review the plan, then record actual exchanges.|보유 수정을 입력하고 원하는 패스를 등록한 뒤 추천 교환을 확인하고 실제 교환을 기록하세요.
+このサイトからゲーム内の交換は実行されません。記録はこのブラウザに保存されます。|This site does not make in-game purchases. Records stay in this browser.|이 사이트는 게임 내 교환을 실행하지 않습니다. 기록은 이 브라우저에 저장됩니다.
+今持っているものを入力|Enter your current balances|현재 보유량 입력
+最初にゲーム内の所持数を設定しよう。|Start with the amounts shown in your game.|먼저 게임의 보유량을 입력하세요.
+所持晶石|Crystal Balance|보유 수정
+所持金塊|Gold Balance|보유 금괴
+通常金塊|Regular Gold|일반 금괴
+有料金塊|Paid Gold|유료 금괴
+晶石・条件を入力|Set Crystal Balance & Income|수정·조건 입력
+手持ち素材を入力|Enter Materials|보유 재료 입력
+晶石の条件・貯金目標|Crystal Income & Savings|수정 수입·저축 목표
+収入見込み|Expected income|예상 수입
+貯金|Savings|저축
+条件の入力例|How to enter conditions|조건 입력 예시
+ゲームで現在持っている晶石を入力し、ボスの最大ダメージと月末に残したい晶石を設定します。工場・VS・ボスデイリーは固定条件で自動計算し、残日数も自動です。|Enter your crystal balance, max boss damage and desired month-end savings. Factory, VS, daily boss rewards and remaining days are calculated automatically.|현재 보유 수정, 보스 최대 피해량, 월말 저축 목표를 입력하세요. 공장, VS, 보스 일일 보상 및 남은 날짜는 자동 계산됩니다.
+ボス最大ダメージ：15.5G（入力は15.5）|Max boss damage: 15.5G (enter 15.5)|보스 최대 피해량: 15.5G (15.5 입력)
+月末に残す晶石|Month-end savings|월말에 남길 수정
+ダメージ報酬は15Gの段階で計算し、余裕額・不足額を更新します。|Damage rewards use the 15G tier and update your surplus or shortage.|피해 보상은 15G 단계로 계산하여 여유 또는 부족 수량을 갱신합니다.
+収入の実績を記録すると、現在の所持晶石に加算され、残りの収入見込みから差し引かれます。|Recorded income is added to your balance and deducted from remaining expected income.|실제 수입을 기록하면 보유 수정에 더해지고 남은 예상 수입에서 차감됩니다.
+現在持っている晶石|Current Crystal Balance|현재 보유 수정
+晶石工場|Crystal Factory|수정 공장
+VS連盟対決|VS Alliance Duel|VS 연맹 대결
+晶石ボス・デイリー|Daily Crystal Boss Rewards|수정 보스 일일 보상
+晶石ボスの現在の最大ダメージ（G）|Max Crystal Boss Damage (G)|수정 보스 최대 피해량 (G)
+1G＝10億。入力したダメージ以下の報酬段階を自動で参照します。|1G = 1 billion. Uses the highest reward tier at or below your damage.|1G = 10억. 입력 피해량 이하의 최고 보상 단계를 자동 적용합니다.
+ダメージ報酬（1日平均）|Damage Rewards (Daily Average)|피해 보상 (일평균)
+1日の平均獲得見込み|Estimated Daily Income|일평균 예상 획득량
+VS・ボスデイリーは週6日分、ボスダメージ報酬は週間報酬を7日で割って計算。月末までの見込みは自動計算します。|VS and boss daily rewards count for 6 days per week. Weekly boss damage rewards are divided by 7. Month-end income is calculated automatically.|VS와 보스 일일 보상은 주 6일, 보스 피해 주간 보상은 7일로 나누어 계산합니다. 월말 예상 수입은 자동 계산됩니다.
+月末に残しておきたい晶石|Crystals to Save at Month End|월말에 남겨둘 수정
+残り日数は自動計算。|Remaining days are calculated automatically.|남은 날짜는 자동 계산됩니다.
+今月は何をしたい？|What is your goal this month?|이번 달 목표는 무엇인가요?
+自分の目的に近いものを選んでね。|Choose the option closest to your goal.|목적에 맞는 항목을 선택하세요.
+おすすめから選ぶ|Choose a Recommended Plan|추천 계획 선택
+迷ったら無課金向けプラン|Free-to-play plans for beginners|초보자를 위한 무과금 계획
+商品を選んで買いたい|Choose Items to Buy|구매할 상품 선택
+月間・週間配達やパック|Monthly/weekly deliveries and packs|월간·주간 배송 및 팩
+自分で目標を決める|Set Your Own Goal|직접 목표 설정
+基地・パス・素材など|Base skins, passes, materials, etc.|기지 스킨, 패스, 재료 등
+今月は節約・貯金したい|Save Crystals This Month|이번 달 절약·저축
+残したい晶石数を設定|Set your desired savings|저축할 수정 수량 설정
+交換に迷ったら｜おすすめプラン|Not sure? Recommended Plans|교환이 고민이라면 추천 계획
+無課金向け2プラン・追加目標|2 F2P plans and bonus goals|무과금 계획 2종 및 추가 목표
+何を交換すればいいか迷ったら、資料にある無課金向けの例から選べます。自分の所持素材・月間上限・貯蓄を反映して再計算します。|Choose a free-to-play example if you are unsure what to exchange. Your holdings, monthly limits and savings are applied automatically.|교환할 것이 고민이라면 무과금 예시를 선택하세요. 보유 재료, 월간 한도, 저축을 반영해 계산합니다.
+基本3種・全取りプラン|Basic Three-Item Plan|기본 3종 전부 교환 계획
+手持ち素材なしの場合の参考必要晶石|Reference crystal cost with no materials owned|보유 재료가 없을 때 필요한 수정 예시
+金塊の使い道：コア・ギア週間配達4週で4,000、750円パス3種で1,500、3,000円パス3種で6,000。合計11,500金塊、余り500。|Gold usage: 4 weeks of core/gear deliveries (4,000), three ¥750 passes (1,500), three ¥3,000 passes (6,000). Total 11,500 Gold, 500 left.|금괴 사용: 코어·기어 주간 배송 4주 4,000, 750엔 패스 3종 1,500, 3,000엔 패스 3종 6,000. 총 11,500, 잔여 500.
+このプランに切り替える|Use This Plan|이 계획 사용
+パス・イベント重視プラン|Pass & Event Plan|패스·이벤트 중심 계획
+各種パス（高級3・特級2・金塊4回）|Passes (3 Advanced, 2 Premium, 4 Gold exchanges)|패스 (고급 3·특급 2·금괴 4회)
+ギア週間配達4週（金塊4回）|Gear Weekly Delivery (4 weeks, 4 Gold exchanges)|기어 주간 배송 4주 (금괴 4회)
+銀塊15回（各種イベント）|Silver: 15 exchanges (events)|은괴 15회 (이벤트)
+銀塊15回分の内訳：賞金稼ぎ6回、閃金II 6回、百発百中3回。|15 Silver exchanges: Bounty Hunt ×6, Flash Gold II ×6, Bullseye ×3.|은괴 15회 내역: 현상금 사냥 6회, 섬금 II 6회, 백발백중 3회.
+余裕があれば：ダメージ報酬分の追加目標|If You Have Extra: Bonus Goals|여유가 있다면: 추가 목표
+資料の優先順位に沿って、必要に応じて追加できます。|Add optional goals in the suggested priority order.|추천 우선순위에 따라 필요한 목표를 추가할 수 있습니다.
+閃金ボーナスを1,000まで狙う|Aim for 1,000 Flash Gold Bonus|섬금 보너스 1,000 목표
+百発百中を2回追加|Add 2 Bullseye Exchanges|백발백중 2회 추가
+参考資料の交換目安です。パス交換券を所持している場合は優先使用。戦争準備の券と金塊は併用不可との資料記載があります。今月の獲得量・交換済み回数に応じて調整してください。|Suggested exchanges from the reference. Use pass vouchers first. The reference notes that War Preparation vouchers and Gold cannot be combined. Adjust to your income and exchanges this month.|참고 자료의 교환 예시입니다. 패스 교환권을 우선 사용하세요. 자료에 따르면 전쟁 준비 교환권과 금괴는 함께 사용할 수 없습니다. 이번 달 획득량과 교환 횟수에 맞게 조정하세요.
+金塊で購入したい商品|Items to Buy with Gold|금괴로 구매할 상품
+今週のおすすめ・月間・週間配達|Weekly Deals, Monthly & Weekly Deliveries|이번 주 추천·월간·주간 배송
+今週のおすすめ|Weekly Deals|이번 주 추천
+石油スペシャルパック|Oil Special Pack|석유 스페셜 팩
+知恵の勲章|Medal of Wisdom|지혜의 훈장
+兵装研究お得パック|Armament Research Value Pack|병장 연구 특가 팩
+訓練証明書パック|Training Certificate Pack|훈련 증명서 팩
+基地強化|Base Enhancement|기지 강화
+連携の証パック|Cooperation Proof Pack|협력 증표 팩
+ドミネーター汎用かけらパック|Dominator Universal Shard Pack|도미네이터 범용 조각 팩
+ドローン部品パック|Drone Parts Pack|드론 부품 팩
+ドローンギアパック|Drone Gear Pack|드론 기어 팩
+毎週限定スキルチップパック|Weekly Skill Chip Pack|주간 한정 스킬 칩 팩
+プレミアム月間配達|Premium Monthly Delivery|프리미엄 월간 배송
+週間配達一括購入|Weekly Delivery Bundle|주간 배송 일괄 구매
+兵装コア週間配達|Armament Core Weekly Delivery|병장 코어 주간 배송
+ドローンギア週間配達|Drone Gear Weekly Delivery|드론 기어 주간 배송
+ドローン部品週間配達|Drone Parts Weekly Delivery|드론 부품 주간 배송
+Exp週間配達|EXP Weekly Delivery|EXP 주간 배송
+金貨週間配達|Coin Weekly Delivery|금화 주간 배송
+月間配達|Monthly Delivery|월간 배송
+週間配達|Weekly Delivery|주간 배송
+基地購入・カスタマイズ|Base Skins & Customization|기지 구매·커스터마이징
+カスタマイズコインパック（特級・1,000コイン）|Customization Coin Pack (1,000 Coins)|커스터마이징 코인 팩 (1,000개)
+カスタマイズコインパック（特級・500コイン）|Customization Coin Pack (500 Coins)|커스터마이징 코인 팩 (500개)
+カスタマイズコインパックを選ぶ|Choose a customization coin pack|커스터마이징 코인 팩 선택
+実際の残りはゲームで確認|check actual stock in game|실제 잔여 수량은 게임에서 확인
+更新後|After restock|갱신 후
+今週の参考上限|Weekly reference limit|이번 주 참고 한도
+今週残り|This week remaining|이번 주 남은 횟수
+金塊で購入|Buy with Gold|금괴로 구매
+欲しいものリストの使い方|How to Use the Wishlist|위시리스트 사용법
+欲しいものリスト|Wishlist|위시리스트
+「欲しいものを追加」で、欲しいアイテムや目標の名前を入力。|Add a wish and enter the item or goal name.|위시리스트 추가에서 아이템 또는 목표 이름을 입력하세요.
+その目標に必要な素材の数を入力。交換回数ではなく、金塊やチケットそのものの必要数です。|Enter the number of materials needed, not the number of exchanges.|교환 횟수가 아닌 필요한 금괴나 교환권의 실제 수량을 입력하세요.
+手持ち素材を登録すると、その分を差し引いて計算します。|Your owned materials are deducted automatically.|보유 재료를 입력하면 자동으로 차감합니다.
+「編集」から優先度の変更・削除もできます。|Use Edit to change priority or delete a goal.|편집에서 우선순위를 변경하거나 삭제할 수 있습니다.
+毎月、高級パス2枚と特級パス2枚が欲しい場合：|Example: 2 Advanced Passes and 2 Premium Passes each month:|매월 고급 패스 2장, 특급 패스 2장이 필요한 경우:
+名前「高級・特級パス」|Name: Advanced & Premium Passes|이름: 고급·특급 패스
+高級パス|Advanced Pass|고급 패스
+特級パス|Premium Pass|특급 패스
+手持ちが0なら必要晶石は 5,000×2＋20,000×2＝50,000。|With none owned, you need 5,000×2 + 20,000×2 = 50,000 crystals.|보유량이 0이면 필요 수정은 5,000×2 + 20,000×2 = 50,000입니다.
+月MAXは交換所で1か月に交換できる最大回数・個数です。既に交換した回数は残り上限から引かれます。|Monthly MAX is the maximum exchanges and items per month. Completed exchanges reduce the remaining limit.|월간 최대는 한 달 교환 가능 횟수와 수량입니다. 이미 교환한 횟수는 잔여 한도에서 차감됩니다.
+各種パス（高級3・特級2＋金塊2,000）|Passes (3 Advanced, 2 Premium + 2,000 Gold)|패스 (고급 3·특급 2 + 금괴 2,000)
+戦争準備パック交換券20回分|20 War Preparation Pack Vouchers|전쟁 준비 팩 교환권 20회분
+各種イベント（銀塊75,000個）|Events (75,000 Silver)|이벤트 (은괴 75,000개)
+銀塊（各種イベント）17回分|Silver for events (17 exchanges)|이벤트용 은괴 17회분
+金塊12,000個（24回分）|12,000 Gold (24 exchanges)|금괴 12,000개 (24회분)
+購入済み|Purchased|구매 완료
+金塊交換後に購入可能|Buy after exchanging Gold|금괴 교환 후 구매 가능
+金塊で購入可能|Can buy with Gold|금괴로 구매 가능
+交換可能|Exchange possible|교환 가능
+所持済み|Already owned|보유 완료
+交換上限に不足|Exchange limit insufficient|교환 한도 부족
+晶石不足|Not enough crystals|수정 부족
+後回し|Waiting|보류
+購入目標達成|Purchase goal achieved|구매 목표 달성
+必要数未設定|No target set|필요 수량 미설정
+まだ欲しいものはありません|No wishes yet|원하는 아이템이 아직 없습니다
+上の目的から選んで登録しましょう。|Choose a goal above to get started.|위의 목표를 선택해서 등록하세요.
+自分で欲しいものを追加|Add Your Own Wish|원하는 목표 직접 추가
+交換所の月間MAX一覧|Monthly Exchange Limits|교환소 월간 최대 한도
+全商品・今月の残り回数|All items and remaining exchanges|전체 상품 및 이번 달 잔여 횟수
+週間配達一括交換券|Weekly Delivery Bundle Voucher|주간 배송 일괄 교환권
+高級パス交換券|Advanced Pass Voucher|고급 패스 교환권
+特級パス交換券|Premium Pass Voucher|특급 패스 교환권
+戦争準備パック交換券|War Preparation Pack Voucher|전쟁 준비 팩 교환권
+戦争準備パック|War Preparation Pack|전쟁 준비 팩
+100ダイヤ|100 Diamonds|다이아 100개
+1時間加速|1-Hour Speedup|1시간 가속
+晶石原石|Raw Crystal|수정 원석
+原石は管理対象外（参考情報）|Raw crystals are not tracked (reference only)|원석은 관리 대상 제외 (참고용)
+必要素材の内訳|Required Materials|필요 재료 내역
+必要・所持・不足・交換回数|Needed, owned, missing, exchanges|필요·보유·부족·교환 횟수
+交換回数は必要回数 / 今月残り回数。赤字は上限不足。|Exchanges needed / remaining this month. Red means beyond the limit.|필요 교환 횟수 / 이번 달 남은 횟수입니다. 빨간색은 한도 부족입니다.
+おすすめの交換・購入|Recommended Exchanges & Purchases|추천 교환·구매
+おすすめ交換と計算結果の見方|How to Read the Recommendations|추천 교환 및 계산 결과 보는 법
+必要な晶石と、今月使える晶石を比べて交換できるか判定します。手持ち素材や交換上限も考慮します。|Required crystals are compared with this month's budget, including owned materials and exchange limits.|필요 수정과 이번 달 예산을 비교합니다. 보유 재료와 교환 한도도 고려합니다.
+必要な晶石が50,000、使える晶石が70,000なら、余り20,000と表示されます。|If you need 50,000 and can spend 70,000, the surplus is 20,000.|필요 수정 50,000, 사용 가능 70,000이면 잔여 20,000으로 표시됩니다.
+不足している場合、欲しいものリストの上から優先します。おすすめのボタンを押すと交換回数が自動入力されます。実際に交換したものだけ確定してください。|If there is a shortage, wishes are prioritized from top to bottom. The recommendation button fills in exchange counts. Confirm only actual exchanges.|부족할 경우 위시리스트 위에서부터 우선합니다. 추천 버튼으로 교환 횟수를 자동 입력하며 실제 교환만 확정하세요.
+金塊で購入する商品（今週）|Gold Purchases (This Week)|금괴 구매 상품 (이번 주)
+おすすめを交換記録に入力|Fill Recommended Exchanges|추천 교환 자동 입력
+実際に交換・購入したものだけ確定してください。|Confirm only items actually exchanged or purchased.|실제로 교환·구매한 항목만 확정하세요.
+目標を追加するとここにおすすめが表示されます。|Add goals to see recommendations here.|목표를 추가하면 추천이 표시됩니다.
+交換記録|Exchange Record|교환 기록
+実際に交換・金塊購入したものを記録。|Record actual exchanges and Gold purchases.|실제로 교환하거나 금괴로 구매한 항목을 기록하세요.
+交換の使い方・記録例|How to Record Exchanges|교환 기록 사용법·예시
+ゲーム内で実際に交換した商品を探す。|Find the item you actually exchanged in the game.|게임에서 실제 교환한 상품을 찾으세요.
+＋／−で交換した回数を指定。|Use +/− to select the number of exchanges.|+/−로 교환 횟수를 선택하세요.
+必要なら日付やメモを入力。|Enter a date or note if needed.|필요하면 날짜 또는 메모를 입력하세요.
+下の交換合計・記録後の残高を確認して「交換を記録する」を押す。|Review the total and balance after recording, then tap Record Exchange.|교환 합계와 기록 후 잔액을 확인한 뒤 교환 기록을 누르세요.
+確認画面で確定すると、履歴と残高に自動反映されます。|Confirm to update the ledger and balances automatically.|확정하면 기록과 잔액이 자동 갱신됩니다.
+金塊は1回500個・晶石5,000。2回交換なら、金塊の＋を2回押します。|One Gold exchange gives 500 Gold for 5,000 crystals. For two exchanges, press + twice.|금괴 1회 교환은 500개, 수정 5,000개입니다. 2회라면 +를 두 번 누르세요.
+金塊1,000個入手・晶石10,000消費。所持50,000なら記録後は40,000です。|Receive 1,000 Gold and spend 10,000 crystals. A balance of 50,000 becomes 40,000.|금괴 1,000개 획득, 수정 10,000개 소비. 보유 50,000이면 기록 후 40,000입니다.
+残り回数は今月あと何回交換できるかを表します。晶石原石による加速は管理対象外です。|Remaining counts show how many exchanges are left this month. Raw Crystal speedups are not tracked.|잔여 횟수는 이번 달 교환 가능한 횟수입니다. 수정 원석 가속은 관리 대상이 아닙니다.
+金塊を使う商品の記録方法|How to Record Gold Purchases|금괴 구매 기록 방법
+今週のおすすめ・月間配達・週間配達を開いて購入した回数を入力。金塊だけ消費し、晶石は直接減りません。|Open a Gold purchase category and enter actual purchases. Only Gold is spent, not crystals.|금괴 구매 카테고리를 열고 실제 구매 횟수를 입력하세요. 금괴만 차감되고 수정은 직접 줄지 않습니다.
+月間配達を1回購入 → 金塊2,500個を支出として記録。金塊が不足している場合は、先に晶石交換所で金塊を交換した分を記録してください。|Buy a Monthly Delivery once to record 2,500 Gold spent. If short, first record Gold acquired from the Crystal Exchange.|월간 배송 1회 구매는 금괴 2,500개 지출로 기록됩니다. 부족하면 수정 교환소의 금괴 교환을 먼저 기록하세요.
+手持ち素材・有料金塊を編集|Edit Materials & Paid Gold|보유 재료·유료 금괴 편집
+晶石交換所|Crystal Exchange|수정 교환소
+晶石で交換|Exchange with Crystals|수정으로 교환
+金塊で購入する商品|Gold Purchase Items|금괴 구매 상품
+参考：2026年11月30日〜12月6日の商品。今週のおすすめのラインナップや上限は変わる場合があります。|Reference: Nov 30–Dec 6, 2026. Weekly deal items and limits may change.|참고: 2026년 11월 30일~12월 6일 상품. 추천 상품 및 한도는 바뀔 수 있습니다.
+交換・購入日|Exchange / Purchase Date|교환·구매 날짜
+メモ（任意）|Note (Optional)|메모 (선택)
+交換合計|Exchange Total|교환 합계
+記録後の残高|Balance After Recording|기록 후 잔액
+交換・購入を記録する|Record Exchange / Purchase|교환·구매 기록
+お小遣い帳|Ledger|가계부
+入った晶石・使った晶石と金塊をまとめて確認。|Review crystal income and crystal/Gold spending.|수정 수입과 수정·금괴 지출을 확인하세요.
+現在の残高|Current Balances|현재 잔액
+晶石をもらった|Received Crystals|수정을 받았어요
+収入を記録する|Record Income|수입 기록
+交換・購入した|Exchanged / Purchased|교환·구매했어요
+支出を記録する|Record Spending|지출 기록
+履歴の使い方・記録例|How to Use the Ledger|가계부 사용법·예시
+今月の収入・支出と、これまでの記録を確認できます。交換画面で確定した内容は自動反映されるため、もう一度入力する必要はありません。|Review monthly income and expenses. Confirmed exchanges are added automatically; no duplicate entry needed.|이번 달 수입·지출과 기존 기록을 확인하세요. 교환을 확정하면 자동 기록되므로 다시 입력할 필요가 없습니다.
+「＋ 収入を記録」で実際に受け取った晶石を入力。|Use Record Income to enter crystals actually received.|수입 기록에서 실제 받은 수정 수량을 입력하세요.
+「すべて／収入／支出」で履歴を絞り込み。|Filter by All, Income, or Spending.|전체·수입·지출로 기록을 필터링하세요.
+間違った記録は削除して、正しい内容を再入力。|Delete incorrect entries and add the correct ones.|잘못된 기록은 삭제하고 올바른 내용을 다시 입력하세요.
+VS報酬で6,500を獲得したら「収入を記録」から6,500を記録。|If you receive 6,500 crystals from VS, record 6,500 as income.|VS 보상으로 6,500개를 받았다면 수입에 6,500을 기록하세요.
+金塊を2回交換した場合は支出10,000が自動追加されます。収支は−3,500です。|Two Gold exchanges automatically record 10,000 crystals spent. Net income is −3,500.|금괴 2회 교환 시 수정 10,000개 지출이 자동 기록되어 순수입은 −3,500입니다.
+データは利用している端末のブラウザに保存されます。別端末とは同期されません。|Data stays in this browser and does not sync across devices.|데이터는 현재 브라우저에 저장되며 다른 기기와 동기화되지 않습니다.
+月間収支|Monthly Summary|월간 수지
+晶石の収入|Crystal Income|수정 수입
+晶石の支出|Crystal Spending|수정 지출
+金塊の交換入手|Gold Received via Exchange|교환으로 획득한 금괴
+金塊の購入支出|Gold Spending|금괴 지출
+晶石の収支|Net Crystal Income|수정 순수입
+金塊は晶石とは別に集計。課金等の金塊は手持ち素材に入力できます。|Gold is tracked separately. Enter paid Gold under materials.|금괴는 수정과 별도 집계됩니다. 유료 금괴는 보유 재료에 입력하세요.
+記録一覧|Transactions|기록 목록
+この月の記録はまだありません。|No records for this month yet.|이번 달 기록이 없습니다.
+上のボタンから記録を追加できます。|Use the buttons above to add a record.|위 버튼으로 기록을 추가하세요.
+購入目標の編集|Edit Purchase Goal|구매 목표 편집
+金塊で購入したい商品の回数を設定。|Set how many times to purchase this item with Gold.|금괴로 구매할 횟수를 설정하세요.
+購入したい回数（合計）|Target Purchase Count (Total)|구매 목표 횟수 (합계)
+残りの必要金塊|Remaining Gold Needed|남은 필요 금괴
+保存する|Save|저장
+優先度を上げる|Increase Priority|우선순위 올리기
+優先度を下げる|Decrease Priority|우선순위 내리기
+この目標を削除|Delete This Goal|이 목표 삭제
+戻る|Back|뒤로
+交換素材の所持数|Owned Exchange Materials|보유 교환 재료
+既に持っている金塊やチケットを差し引いて計算します。|Owned Gold and vouchers are deducted from your needs.|보유 금괴와 교환권을 필요 수량에서 차감합니다.
+手持ち素材の入力例|Example: Owned Materials|보유 재료 입력 예시
+ゲーム内で今持っている金塊・銀塊・チケットの数をそのまま入力します。|Enter the exact amounts of Gold, Silver and vouchers shown in your game.|게임에서 현재 보유 중인 금괴, 은괴, 교환권 수량을 입력하세요.
+欲しい基地に金塊3,000個必要で、既に1,000個持っている場合、金塊の所持数を1,000と入力。残り2,000個（4回交換、20,000晶石）と計算します。|If your base goal needs 3,000 Gold and you own 1,000, enter 1,000. You need 2,000 more (4 exchanges, 20,000 crystals).|기지 목표에 금괴 3,000개가 필요하고 1,000개를 보유했다면 1,000을 입력하세요. 부족한 2,000개 (4회, 수정 20,000)를 계산합니다.
+交換記録で所持数は自動増加します。ゲーム内で素材を使用したら、ここで実際の所持数に更新してください。|Exchange records add to your holdings. Update actual quantities here when you use materials in game.|교환 기록 시 보유량이 증가합니다. 게임에서 재료를 사용했다면 실제 보유량으로 갱신하세요.
+通常の金塊（個）|Regular Gold (pcs)|일반 금괴 (개)
+通常の金塊|Regular Gold|일반 금괴
+晶石交換で入手した金塊など。有料金塊は下の欄に分けて入力。|Gold obtained via crystal exchanges, etc. Enter paid Gold separately below.|수정 교환 등으로 얻은 금괴입니다. 유료 금괴는 아래에 별도 입력하세요.
+有料金塊（課金で入手した金塊）|Paid Gold (obtained via payment)|유료 금괴 (과금으로 획득)
+上の金塊と重複しないように入力。計画では合算し、記録時は通常金塊から先に消費する計算です。|Do not double-count with regular Gold. Both are combined for planning; regular Gold is spent first in records.|일반 금괴와 중복 입력하지 마세요. 계획에서는 합산하며 기록 시 일반 금괴부터 사용합니다.
+所持数を保存|Save Holdings|보유량 저장
+交換を記録すると、交換素材の所持数も自動で増えます。素材を使ったらここで更新してください。|Exchange records increase owned materials. Update them here once used.|교환 기록 시 재료 보유량이 증가합니다. 재료를 사용하면 여기서 갱신하세요.
+収入を記録|Record Income|수입 기록
+実際にもらった晶石をお小遣い帳に追加。|Add crystals actually received to your ledger.|실제로 받은 수정을 가계부에 추가하세요.
+収入の記録例|Income Entry Example|수입 기록 예시
+実際に受け取った晶石だけ入力してください。|Enter only crystals actually received.|실제로 받은 수정만 입력하세요.
+日付：今日|Date: Today|날짜: 오늘
+入手先：VS対決報酬|Source: VS Duel Reward|획득처: VS 대결 보상
+獲得数|Amount Received|획득 수량
+記録後は現在の残高に加算されます。|The amount is added to your current balance.|기록하면 현재 잔액에 추가됩니다.
+入手先|Source|획득처
+毎日工場|Daily Factory|일일 공장
+晶石ボス討伐報酬|Crystal Boss Defeat Reward|수정 보스 처치 보상
+晶石ボスダメージ報酬|Crystal Boss Damage Reward|수정 보스 피해 보상
+VS対決報酬|VS Duel Reward|VS 대결 보상
+運営からの配布（臨時収入）|Developer Gift (Extra Income)|운영진 지급 (임시 수입)
+その他|Other|기타
+自分好みの手帳にカスタマイズ。|Customize your wallet.|내 취향에 맞게 설정하세요.
+テーマカラー|Theme Color|테마 색상
+テーマ|Theme|테마
+初期残高・目標|Starting Balance & Goal|초기 잔액·목표
+記録を始める時点の所持数を入力します。以後、収入・支出から自動計算します。|Enter the starting balance. Future income and spending update it automatically.|기록 시작 시 보유량을 입력하세요. 이후 수입과 지출로 자동 계산됩니다.
+初期晶石|Starting Crystals|초기 수정
+月末に残したい晶石|Crystals to Save|남기고 싶은 수정
+データ管理|Data Management|데이터 관리
+このモックではブラウザ内に保存されます。端末間の同期やゲームとの連携はありません。|Records are saved in your browser. No device sync or game connection.|기록은 브라우저에 저장됩니다. 기기 간 동기화나 게임 연동은 없습니다.
+JSONでバックアップ|Back Up as JSON|JSON으로 백업
+大きなボタンで、迷わず記録。|Large buttons for easy recording.|큰 버튼으로 간편하게 기록하세요.
+現在持っているもの|Your Current Balances|현재 보유량
+所持数を入力・変更|Enter or Edit Balances|보유량 입력·변경
+プランを選ぼう|Choose Your Plan|계획 선택
+今月は何を交換したいですか？|What would you like to exchange this month?|이번 달 무엇을 교환할까요?
+基本おすすめプラン|Basic Recommended Plan|기본 추천 계획
+銀塊・戦争準備・金塊を優先「30.5万晶石目安」|Prioritize Silver, War Preparation, and Gold (~305,000 crystals)|은괴·전쟁 준비·금괴 우선 (수정 약 305,000개)
+パス・イベント重視|Pass & Event Focus|패스·이벤트 중심
+パス・週間配達・イベントを優先「27万晶石目安」|Prioritize passes, weekly deliveries, and events (~270,000 crystals)|패스·주간 배송·이벤트 우선 (수정 약 270,000개)
+基地を狙いたい|Aim for a Base Skin|기지 스킨 목표
+自分で選んで交換|Choose Items Yourself|직접 선택하여 교환
+プランを決めずに交換した商品を記録|Record items without choosing a plan|계획 없이 실제 교환 상품 기록
+今の計画を使う|Use Current Plan|현재 계획 사용
+すでに設定している欲しいものから選ぶ|Choose from your existing wishes|설정한 위시리스트를 이용
+記録するだけならこちら|Just Want to Record?|기록만 하려면
+お小遣い帳を見る|View Ledger|가계부 보기
+細かく収入や貯金、欲しい素材を計算したい人は上の「しっかり計算」へ。|For detailed income, savings, and material calculations, switch to Full Calculator above.|수입, 저축, 필요 재료를 상세히 계산하려면 위의 상세 계산을 선택하세요.
+交換したものを選ぶ|Select Exchanged Items|교환한 상품 선택
+ゲーム内で交換・購入した回数を＋で選択。|Use + to choose how many times you exchanged or purchased items.|+ 버튼으로 게임에서 실제 교환·구매한 횟수를 선택하세요.
+選んだプラン|Selected Plan|선택한 계획
+交換・購入する商品|Items to Exchange or Buy|교환·구매할 상품
+おすすめ交換数を入れる|Fill Suggested Amounts|추천 교환 수량 입력
+おすすめは月末までの見込みです。今交換した分だけに調整してください。|Recommendations cover the rest of the month. Adjust to actual exchanges only.|추천은 월말까지의 예상 수량입니다. 실제 교환한 만큼만 조정하세요.
+ここを開いて商品を選ぶ|Open to select items|열어서 상품 선택
+日付やメモを変更（任意）|Edit Date or Note (Optional)|날짜·메모 변경 (선택)
+使う数|Amount to Spend|사용 수량
+記録後|After Recording|기록 후
+完了・記録する|Finish & Record|완료·기록
+持っている数を入力|Enter Your Balances|보유 수량 입력
+ゲームで確認した数を入力してください。|Enter amounts shown in your game.|게임에서 확인한 수량을 입력하세요.
+有料金塊（なければ0）|Paid Gold (0 if none)|유료 금괴 (없으면 0)
+通常の金塊と有料金塊は重複しないように入力してください。|Do not include the same Gold in both fields.|일반 금괴와 유료 금괴를 중복 입력하지 마세요.
+実際にもらった晶石を記録。|Record crystals actually received.|실제로 받은 수정을 기록하세요.
+もらった晶石の数|Crystals Received|받은 수정 수량
+記録した内容を確認できます。|Review your recorded transactions.|기록한 내용을 확인할 수 있습니다.
+まだ記録がありません。|No records yet.|아직 기록이 없습니다.
+詳しい月間収支を見る|View Detailed Monthly Summary|상세 월간 수지 보기
+欲しいものを追加|Add a Wish|원하는 목표 추가
+欲しいものを登録すると表示されます。|Add a wish to see details.|원하는 목표를 등록하면 표시됩니다.
+欲しいものを編集|Edit a Wish|위시리스트 편집
+必要な金塊やチケットなどを入力。|Enter the Gold, vouchers, and other materials needed.|필요한 금괴와 교환권 등을 입력하세요.
+欲しいアイテム・目標の名前|Item or Goal Name|아이템·목표 이름
+必要な交換素材|Required Materials|필요한 교환 재료
+ゲーム内の必要数をそのまま入力。不要なものは0のままでOK。|Enter the quantities required in game. Leave unused materials at 0.|게임에 표시된 필요 수량을 입력하세요. 불필요한 재료는 0으로 두세요.
+目標を追加すると表示されます。|Add a goal to see details.|목표를 추가하면 표시됩니다.
+この記録を削除|Delete This Record|이 기록 삭제
+表示する月|Month to Display|표시할 월
+例：欲しい基地、今月のパス|Example: Base skin, monthly passes|예: 원하는 기지, 이번 달 패스
+例：基地用に金塊を交換|Example: Gold for a base skin|예: 기지용 금괴 교환
+この目標は既に追加されています。|This goal has already been added.|이미 추가된 목표입니다.
+交換・購入した品物を選択してください。|Select the items you exchanged or purchased.|교환·구매한 상품을 선택하세요.
+交換した品物を選択してください。|Select the exchanged items.|교환한 상품을 선택하세요.
+今月の交換上限を超えています。|You have exceeded this month's exchange limit.|이번 달 교환 한도를 초과했습니다.
+参考の週間購入上限を超えています。|You have exceeded the reference purchase limit.|참고 구매 한도를 초과했습니다.
+必要な素材を1つ以上入力してください。|Enter at least one required material.|필요한 재료를 하나 이상 입력하세요.
+所持晶石が不足しています。|Not enough crystals in your balance.|보유 수정이 부족합니다.
+所持金塊が不足しています。手持ち素材または金塊の交換を確認してください。|Not enough Gold. Check your holdings or Gold exchanges.|보유 금괴가 부족합니다. 보유 재료 또는 금괴 교환을 확인하세요.
+日付を選んでください。|Select a date.|날짜를 선택하세요.
+この目標を削除しますか？|Delete this goal?|이 목표를 삭제할까요?
+この記録を削除しますか？|Delete this record?|이 기록을 삭제할까요?
+現在の欲しいものリストを、このおすすめプランに切り替えますか？交換履歴・所持数はそのままです。|Replace your wishlist with this recommended plan? Your records and holdings will remain unchanged.|현재 위시리스트를 추천 계획으로 바꿀까요? 기록과 보유량은 그대로 유지됩니다.
+現在の欲しいものリストを、このプランに変更しますか？記録と残高はそのままです。|Replace your wishlist with this plan? Your records and balances will remain unchanged.|현재 위시리스트를 이 계획으로 바꿀까요? 기록과 잔액은 유지됩니다.
+ゲーム内で実際に交換・購入しましたか？|Did you complete these exchanges or purchases in game?|게임에서 실제 교환·구매했나요?
+履歴に記録します。|Save to the ledger.|가계부에 기록합니다.
+を減らす| decrease| 줄이기
+を増やす| increase| 늘리기
+用意できる|Available|사용 가능
+必要数|Needed|필요 수량
+交換回数|Exchanges|교환 횟수
+月MAX|Monthly Max|월간 최대
+今月残り|Remaining this month|이번 달 잔여
+余り|Surplus|여유
+使える|Available|사용 가능
+残り|Remaining|잔여
+最大|Max|최대
+必要|Needed|필요
+所持|Owned|보유
+不足|Missing|부족
+参考|Reference|참고
+計画|Plan|계획
+プラン|Plan|계획
+交換|Exchange|교환
+購入|Purchase|구매
+履歴|History|기록
+記録|Record|기록
+追加|Add|추가
+編集|Edit|편집
+削除|Delete|삭제
+素材|Materials|재료
+入手|Received|획득
+すべて|All|전체
+収入|Income|수입
+支出|Spending|지출
+日付|Date|날짜
+メモ|Note|메모
+晶石|Crystals|수정
+金塊|Gold|금괴
+銀塊|Silver|은괴
+賞金稼ぎ|Bounty Hunt|현상금 사냥
+閃金|Flash Gold|섬금
+百発百中|Bullseye|백발백중
+回分| exchanges|회분
+個/1日| / day|개/일
+／回| / exchange|/회
+/日|/day|/일
+個| units|개
+枚| vouchers|장
+回| times|회
+商品| items|상품
+件| records|건
+月| month|월
+日| day|일
+年| year|년
+例：|Example: |예:
+`;
+const languageTable=Object.fromEntries(i18nRows.trim().split('\n').map(line=>line.split('|')).filter(a=>a.length===3).map(([j,en,ko])=>[j,{en,ko}]));
+const languagePattern=new RegExp(Object.keys(languageTable).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+if(!['ja','en','ko'].includes(s.language)){s.language='ja';save()}
+function localizeText(value,lang=s.language){let str=String(value??'');if(lang==='ja')return str;str=str.replace(/^(\s*)(\d{4})年\s*(\d{1,2})月(\s*)$/g,(_,a,y,m,b)=>a+(lang==='en'?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m)-1]} ${y}`:`${y}년 ${m}월`)+b);str=str.replace(/1回で\s*([\d,]+)(個|枚)入手/g,(_,n,u)=>lang==='en'?`${n} ${u==='枚'?'voucher(s)':'unit(s)'} per exchange`:`1회에 ${n}${u==='枚'?'장':'개'} 획득`);return str.replace(languagePattern,k=>languageTable[k][lang]||k)}
+const savedTextNodes=new WeakMap(),savedAttributes=new WeakMap();
+function localizeTree(node){if(!node)return;if(node.nodeType===3){if(!savedTextNodes.has(node))savedTextNodes.set(node,node.nodeValue);node.nodeValue=localizeText(savedTextNodes.get(node));return}if(node.nodeType!==1&&node.nodeType!==9)return;if(node.nodeType===1){if(['SCRIPT','STYLE','TEMPLATE','TEXTAREA'].includes(node.tagName)||node.hasAttribute('data-no-translate'))return;if(node.tagName==='OPTION'&&!node.hasAttribute('value'))node.setAttribute('value',node.textContent);let attrs=savedAttributes.get(node)||{};for(let key of ['placeholder','aria-label','alt','title'])if(node.hasAttribute(key)){if(!(key in attrs))attrs[key]=node.getAttribute(key);node.setAttribute(key,localizeText(attrs[key]))}savedAttributes.set(node,attrs)}for(let child of Array.from(node.childNodes||[]))localizeTree(child)}
+function switchLanguage(v){if(!['ja','en','ko'].includes(v))return;s.language=v;save();render()}
+function languageButtons(){return `<div class="lang-switch" data-no-translate aria-label="Language"><button class="${s.language==='ja'?'active':''}" aria-pressed="${s.language==='ja'}" onclick="switchLanguage('ja')">🇯🇵 日本語</button><button class="${s.language==='en'?'active':''}" aria-pressed="${s.language==='en'}" onclick="switchLanguage('en')">🇺🇸 English</button><button class="${s.language==='ko'?'active':''}" aria-pressed="${s.language==='ko'}" onclick="switchLanguage('ko')">🇰🇷 한국어</button></div>`}
+const renderBeforeLanguage=render;render=function(){renderBeforeLanguage();let el=document.getElementById('language-toggle');if(el)el.innerHTML=languageButtons();document.documentElement.lang=s.language;document.title=localizeText('晶石・金塊 計算＆お小遣い帳')+' | LAST WAR';if(document.body)localizeTree(document.body)};
+const alertBeforeLang=alert,confirmBeforeLang=confirm;alert=function(msg){return alertBeforeLang(localizeText(msg))};confirm=function(msg){return confirmBeforeLang(localizeText(msg))};
 render();
 </script></body></html>
