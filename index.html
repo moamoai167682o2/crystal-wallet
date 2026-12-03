@@ -74,4 +74,14 @@ plannerHome=function(){return homeBeforeAssist().replace('<p>獲得量はゲー�
 const renderBeforeAssist=render;
 render=function(){if(page!=='incomeAssist'){renderBeforeAssist();return}renderBeforeAssist();document.getElementById('main').innerHTML=calcIncomePage();showCalcResult()};
 render();
+</script><script>
+// 日次単位に統一。ダメージは達成した報酬段階を下から検索する。
+function bossWeeklyForDamage(value){const d=Math.max(0,Number(value)||0);const threshold=Object.keys(crystalDamage).map(Number).sort((a,b)=>b-a).find(n=>n<=d)||0;return crystalDamage[threshold]||0}
+function dailyIncomeForDamage(value){const bossWeekly=bossWeeklyForDamage(value);return {factory:1176,vs:6500,bossDaily:2500,bossWeekly,damageDaily:Math.floor(bossWeekly/7),daily:Math.floor((1176*7+6500*6+2500*6+bossWeekly)/7)}}
+function normalizeDailyPlan(){if(!gp.fixedDailyVersion){gp.maxDamage=Number(gp.incomeAssist?.damage)||0;gp.fixedDailyVersion=1;gp.since=Date.now();gp.forecastMonth=month();gp.periods=leftDays()}if(gp.forecastMonth!==month()){gp.forecastMonth=month();gp.periods=leftDays();gp.since=Date.now()}gp.period='day';gp.rate=dailyIncomeForDamage(gp.maxDamage).daily}
+normalizeDailyPlan();save();
+function updateMaxDamage(value){gp.maxDamage=Math.max(0,Math.min(1000000,Number(value)||0));gp.rate=dailyIncomeForDamage(gp.maxDamage).daily;gp.period='day';gp.periods=leftDays();gp.since=Date.now();gp.forecastMonth=month();save();render()}
+function dailyIncomePanel(){const d=dailyIncomeForDamage(gp.maxDamage);return `<div class="row"><h3>🏭 晶石工場</h3><b>${fmt(d.factory)} 個/1日</b></div><div class="row"><h3>⚔️ VS連盟対決</h3><b>${fmt(d.vs)} 個/1日</b></div><div class="row"><h3>🏆 晶石ボス・デイリー</h3><b>${fmt(d.bossDaily)} 個/1日</b></div><div class="field"><label for="max-damage">💥 晶石ボスの現在の最大ダメージ（G）</label><input id="max-damage" type="number" inputmode="decimal" min="0" step="any" value="${gp.maxDamage||''}" placeholder="例：15.5" onchange="updateMaxDamage(this.value)"><p>1G＝10億。入力したダメージ以下の報酬段階を自動で参照します。</p></div><div class="row"><span>ダメージ報酬（1日平均）</span><b>${fmt(d.damageDaily)} 個/1日</b></div><div class="notice"><div class="tiny">1日の平均獲得見込み</div><div class="stat">💎 ${fmt(d.daily)} <span class="tiny">個/1日</span></div><p class="tiny">VS・ボスデイリーは週6日分、ボスダメージ報酬は週間報酬を7日で割って計算。月末までの見込みは自動計算します。</p></div>`}
+plannerHome=function(){const html=homeBeforeAssist();return html.replace(/<p>獲得量はゲームで確認した数字を入力するだけ。<\/p><div class="pair">[\s\S]*?<div class="field"><label>月末に残しておきたい晶石<\/label>/,()=>dailyIncomePanel()+'<div class="field"><label>月末に残しておきたい晶石</label>')};
+render=function(){normalizeDailyPlan();renderBeforeAssist()};render();
 </script></body></html>
