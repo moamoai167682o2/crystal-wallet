@@ -638,11 +638,11 @@ JSONでバックアップ|Back Up as JSON|JSON으로 백업
 `;
 const languageTable=Object.fromEntries(i18nRows.trim().split('\n').map(line=>line.split('|')).filter(a=>a.length===3).map(([j,en,ko])=>[j,{en,ko}]));
 const languagePattern=new RegExp(Object.keys(languageTable).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
-if(!['ja','en','ko'].includes(s.language)){s.language='ja';save()}
+if(!['ja','en','ko','es','vi','zh-TW'].includes(s.language)){s.language='ja';save()}
 function localizeText(value,lang=s.language){let str=String(value??'');if(lang==='ja')return str;str=str.replace(/^(\s*)(\d{4})年\s*(\d{1,2})月(\s*)$/g,(_,a,y,m,b)=>a+(lang==='en'?`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m)-1]} ${y}`:`${y}년 ${m}월`)+b);str=str.replace(/1回で\s*([\d,]+)(個|枚)入手/g,(_,n,u)=>lang==='en'?`${n} ${u==='枚'?'voucher(s)':'unit(s)'} per exchange`:`1회에 ${n}${u==='枚'?'장':'개'} 획득`);return str.replace(languagePattern,k=>languageTable[k][lang]||k)}
 const savedTextNodes=new WeakMap(),savedAttributes=new WeakMap();
 function localizeTree(node){if(!node)return;if(node.nodeType===3){if(!savedTextNodes.has(node))savedTextNodes.set(node,node.nodeValue);node.nodeValue=localizeText(savedTextNodes.get(node));return}if(node.nodeType!==1&&node.nodeType!==9)return;if(node.nodeType===1){if(['SCRIPT','STYLE','TEMPLATE','TEXTAREA'].includes(node.tagName)||node.hasAttribute('data-no-translate'))return;if(node.tagName==='OPTION'&&!node.hasAttribute('value'))node.setAttribute('value',node.textContent);let attrs=savedAttributes.get(node)||{};for(let key of ['placeholder','aria-label','alt','title'])if(node.hasAttribute(key)){if(!(key in attrs))attrs[key]=node.getAttribute(key);node.setAttribute(key,localizeText(attrs[key]))}savedAttributes.set(node,attrs)}for(let child of Array.from(node.childNodes||[]))localizeTree(child)}
-function switchLanguage(v){if(!['ja','en','ko'].includes(v))return;s.language=v;save();render()}
+function switchLanguage(v){if(!['ja','en','ko','es','vi','zh-TW'].includes(v))return;s.language=v;save();render()}
 function languageButtons(){return `<div class="lang-switch" data-no-translate aria-label="Language"><button class="${s.language==='ja'?'active':''}" aria-pressed="${s.language==='ja'}" onclick="switchLanguage('ja')">🇯🇵 日本語</button><button class="${s.language==='en'?'active':''}" aria-pressed="${s.language==='en'}" onclick="switchLanguage('en')">🇺🇸 English</button><button class="${s.language==='ko'?'active':''}" aria-pressed="${s.language==='ko'}" onclick="switchLanguage('ko')">🇰🇷 한국어</button></div>`}
 const renderBeforeLanguage=render;render=function(){renderBeforeLanguage();let el=document.getElementById('language-toggle');if(el)el.innerHTML=languageButtons();document.documentElement.lang=s.language;document.title=localizeText('晶石・金塊 計算＆お小遣い帳')+' | LAST WAR';if(document.body)localizeTree(document.body)};
 const alertBeforeLang=alert,confirmBeforeLang=confirm;alert=function(msg){return alertBeforeLang(localizeText(msg))};confirm=function(msg){return confirmBeforeLang(localizeText(msg))};
@@ -657,5 +657,394 @@ function goldTopUpPanel(){let x=goldTopUpInfo(),t=goldTopUpText();if(!x.short){r
 function addGoldTopUp(){let x=goldTopUpInfo();if(!x.short||!x.possible)return;qty.gold=x.selected+x.rounds;openPanels['easy-crystal-store']=true;openPanels['crystal-store']=true;render()}
 const easyShopBeforeTopUp=easyShop;easyShop=function(){return easyShopBeforeTopUp().replace('<button class="primary easy-large" onclick="purchase()">',()=>goldTopUpPanel()+'<button class="primary easy-large" onclick="purchase()">')};
 const compactShopBeforeTopUp=compactShop;compactShop=function(){return compactShopBeforeTopUp().replace('<button class="primary" onclick="purchase()">',()=>goldTopUpPanel()+'<button class="primary" onclick="purchase()">')};
+render();
+</script><style>
+.lang-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:580px;margin:0 0 10px auto}.lang-switch button{white-space:normal;min-height:37px;padding:7px 5px;font-size:12px}.lang-switch button.active{box-shadow:0 0 0 1px var(--accent)}html[lang=vi] .brand-copy,html[lang=es] .brand-copy{font-size:16px}html[lang=vi] .brand-copy span,html[lang=es] .brand-copy span{font-size:12px}html[lang=vi] .mode-switch button,html[lang=es] .mode-switch button{font-size:12px}html[lang=vi] .shopname,html[lang=es] .shopname{font-size:13px}
+</style><script>
+// Additional offline translations (Spanish, Vietnamese and Traditional Chinese for Taiwan).
+// Numeric keys correspond to the original Japanese translation table above.
+const extraLanguageRows=`
+1|Cómo usar la cartera de cristales y oro|Cách dùng sổ tay pha lê và vàng|晶石與金塊記帳簿使用方法
+2|Planifica canjes y registra tus compras reales con esta herramienta gratuita.|Lập kế hoạch đổi vật phẩm và ghi lại các giao dịch thực tế bằng công cụ miễn phí này.|使用免費工具規劃兌換並記錄實際購買。
+3|Cartera de cristales y oro|Sổ tay pha lê và vàng|晶石與金塊記帳簿
+4|Cristales y oro|Pha lê và vàng|晶石與金塊
+5|Calculadora y registro|Máy tính & sổ chi tiêu|計算與記帳
+6|Herramienta no oficial · Datos guardados en este dispositivo|Công cụ phi chính thức · Dữ liệu lưu trên thiết bị này|非官方工具 · 資料儲存於此裝置
+7|Modo detallado|Chế độ chi tiết|詳細計算
+8|Modo fácil|Chế độ đơn giản|簡易模式
+9|Modo fácil|Đơn giản|簡易模式
+10|Ajustes|Cài đặt|設定
+11|Plan mensual|Kế hoạch tháng|本月計畫
+12|Planifica qué comprar y cuánto ahorrar.|Lên kế hoạch mua gì và tiết kiệm bao nhiêu.|規劃想購買的物品及儲蓄金額。
+13|Previsión de canjes mensual|Dự kiến đổi trong tháng|本月兌換預估
+14|¿Qué quieres canjear?|Bạn muốn đổi gì?|想兌換什麼？
+15|Elige primero tu objetivo|Hãy chọn mục tiêu trước|請先選擇目標
+16|Límite de canje superado|Vượt giới hạn đổi|超過兌換上限
+17|Cristales insuficientes|Không đủ pha lê|晶石不足
+18|Tu plan es viable|Kế hoạch khả thi|預計可兌換
+19|Algunos artículos deben esperar al próximo mes|Một số vật phẩm phải chờ tháng sau|部分物品需延至下月
+20|sin incluir el ahorro objetivo|không tính mục tiêu tiết kiệm|不含儲蓄目標
+21|¿Primera vez aquí?|Lần đầu sử dụng?|首次使用？
+22|Introduce tus deseos, materiales e ingresos de cristales para ver qué puedes canjear este mes.|Nhập vật phẩm muốn có, nguyên liệu và thu nhập pha lê để xem tháng này đổi được gì.|輸入願望、持有材料與晶石收入，查看本月可兌換內容。
+23|Usa +/− para seleccionar los artículos canjeados y registrar los cristales gastados.|Dùng +/− chọn số lần đổi trong game và ghi lại pha lê đã dùng.|用 +/− 選擇遊戲內兌換次數並記錄實際消耗的晶石。
+24|Consulta ingresos, gastos y saldos. También puedes registrar los cristales recibidos.|Xem thu nhập, chi tiêu và số dư; ghi nhận pha lê nhận được tại đây.|查看收入、支出及餘額，也能記錄收到的晶石。
+25|Ejemplo|Ví dụ|範例
+26|Introduce tu saldo, añade los pases deseados, revisa el plan y registra los canjes reales.|Nhập số dư pha lê, thêm thẻ mong muốn, xem kế hoạch rồi ghi lại giao dịch thực tế.|輸入晶石餘額、加入想要的通行證、確認推薦，再記錄實際兌換。
+27|El sitio no compra en el juego. Los registros permanecen en este navegador.|Trang web không tự mua trong game. Dữ liệu lưu trong trình duyệt này.|本網站不會在遊戲中執行購買，紀錄保留於此瀏覽器。
+28|Introduce tus saldos actuales|Nhập số dư hiện tại|輸入目前持有量
+29|Comienza con las cantidades que muestra el juego.|Bắt đầu bằng số lượng hiển thị trong game.|先輸入遊戲顯示的持有量。
+30|Saldo de cristales|Số dư pha lê|持有晶石
+31|Saldo de oro|Số dư vàng|持有金塊
+32|Oro normal|Vàng thường|一般金塊
+33|Oro de pago|Vàng nạp|付費金塊
+34|Configurar saldo e ingresos|Nhập số dư pha lê và thu nhập|設定晶石與收入
+35|Introducir materiales|Nhập nguyên liệu|輸入持有材料
+36|Ingresos de cristales y ahorro|Thu nhập pha lê và tiết kiệm|晶石收入與儲蓄
+37|Ingresos previstos|Thu nhập dự kiến|預估收入
+38|Ahorro|Tiết kiệm|儲蓄
+39|Cómo configurar las condiciones|Cách nhập điều kiện|條件輸入方法
+40|Introduce tu saldo, daño máximo al jefe y ahorro de fin de mes. La fábrica, VS, recompensas diarias y días restantes se calculan automáticamente.|Nhập số dư, sát thương boss tối đa và mục tiêu tiết kiệm cuối tháng. Nhà máy, VS, thưởng boss và số ngày còn lại tự tính.|輸入持有晶石、Boss 最大傷害及月底儲蓄目標。工廠、VS、Boss 每日獎勵與剩餘天數會自動計算。
+41|Daño máximo al jefe: 15.5G (introduce 15.5)|Sát thương boss tối đa: 15.5G (nhập 15.5)|Boss 最大傷害：15.5G（輸入 15.5）
+42|Ahorro de fin de mes|Tiết kiệm cuối tháng|月底儲蓄
+43|Se usa el nivel de recompensa de 15G y se actualiza el excedente o déficit.|Tính thưởng theo mốc 15G và cập nhật phần dư hoặc thiếu.|傷害獎勵採 15G 階段計算，並更新餘額或不足量。
+44|Los ingresos registrados se suman al saldo y se restan de los ingresos previstos restantes.|Thu nhập đã ghi được cộng vào số dư và trừ khỏi dự kiến còn lại.|登錄的收入會加入餘額，並自剩餘預估收入扣除。
+45|Saldo actual de cristales|Pha lê hiện có|目前持有晶石
+46|Fábrica de cristales|Nhà máy pha lê|晶石工廠
+47|Duelo de alianzas VS|Đấu liên minh VS|VS 聯盟對決
+48|Recompensas diarias del jefe|Thưởng boss pha lê hằng ngày|晶石 Boss 每日獎勵
+49|Daño máximo al jefe de cristales (G)|Sát thương boss pha lê tối đa (G)|晶石 Boss 最大傷害（G）
+50|1G = mil millones. Se usa el nivel más alto que no supera tu daño.|1G = 1 tỷ. Dùng mốc thưởng cao nhất không vượt sát thương của bạn.|1G＝10億。採用不超過輸入傷害的最高獎勵階段。
+51|Recompensa por daño (media diaria)|Thưởng sát thương (trung bình ngày)|傷害獎勵（日平均）
+52|Ingresos diarios estimados|Thu nhập trung bình mỗi ngày|每日平均預估收入
+53|VS y recompensas diarias cuentan 6 días por semana. El daño semanal del jefe se divide entre 7. Se calcula automáticamente hasta fin de mes.|VS và thưởng boss mỗi ngày tính 6 ngày/tuần; thưởng sát thương tuần chia 7. Dự kiến cuối tháng tự tính.|VS 與 Boss 每日獎勵以每週 6 天計，Boss 傷害週獎勵除以 7。月底預估自動計算。
+54|Cristales que quieres ahorrar a fin de mes|Pha lê muốn giữ lại cuối tháng|月底想保留的晶石
+55|Los días restantes se calculan automáticamente.|Số ngày còn lại được tính tự động.|剩餘天數自動計算。
+56|¿Cuál es tu objetivo este mes?|Mục tiêu tháng này là gì?|這個月的目標是什麼？
+57|Elige la opción más cercana a tu objetivo.|Chọn điều phù hợp với mục tiêu của bạn.|選擇符合目標的選項。
+58|Elegir un plan recomendado|Chọn kế hoạch đề xuất|選擇推薦計畫
+59|Planes gratuitos para principiantes|Kế hoạch F2P cho người mới|新手無課計畫
+60|Elegir artículos para comprar|Chọn vật phẩm cần mua|選擇要購買的商品
+61|Entregas mensuales/semanales y paquetes|Gói tháng, tuần và các gói vật phẩm|月間・週間配送及禮包
+62|Definir mi propio objetivo|Tự đặt mục tiêu|自行設定目標
+63|Aspectos de base, pases, materiales…|Skin căn cứ, thẻ, nguyên liệu…|基地造型、通行證、材料等
+64|Ahorrar cristales este mes|Tiết kiệm pha lê tháng này|本月節省晶石
+65|Configurar el ahorro deseado|Đặt mức tiết kiệm mong muốn|設定儲蓄目標
+66|¿No sabes qué canjear? Planes recomendados|Chưa biết đổi gì? Kế hoạch đề xuất|不知道換什麼？推薦計畫
+67|2 planes gratuitos y objetivos extra|2 kế hoạch F2P và mục tiêu bổ sung|兩種無課計畫與額外目標
+68|Si no sabes qué canjear, elige un plan gratuito. Se aplican automáticamente tus existencias, límites y ahorro.|Nếu chưa biết đổi gì, chọn mẫu F2P. Hệ thống tự tính số đang có, giới hạn tháng và tiết kiệm.|若不知道兌換什麼，可選無課範例。系統自動套用持有量、月上限與儲蓄。
+69|Plan básico de tres artículos|Kế hoạch cơ bản ba loại|基本三項全兌換計畫
+70|Coste de referencia sin materiales disponibles|Chi phí tham khảo nếu chưa có nguyên liệu|無持有材料時的參考晶石需求
+71|Uso del oro: entregas de núcleos/engranajes 4 semanas (4.000), tres pases de ¥750 (1.500), tres de ¥3.000 (6.000). Total 11.500, sobran 500.|Dùng vàng: giao lõi/bánh răng 4 tuần (4.000), 3 thẻ ¥750 (1.500), 3 thẻ ¥3.000 (6.000). Tổng 11.500, dư 500.|金塊用途：核心／齒輪週間配送 4 週 4,000，750 日圓通行證 3 種 1,500，3,000 日圓通行證 3 種 6,000。合計 11,500，剩 500。
+72|Usar este plan|Dùng kế hoạch này|使用此計畫
+73|Plan de pases y eventos|Kế hoạch thẻ và sự kiện|通行證與活動優先計畫
+74|Pases (3 avanzados, 2 prémium y 4 canjes de oro)|Thẻ (3 cao cấp, 2 đặc cấp, 4 lần đổi vàng)|通行證（高級 3、特級 2、金塊 4 次）
+75|Entrega semanal de engranajes (4 semanas, 4 canjes)|Giao bánh răng 4 tuần (4 lần đổi vàng)|齒輪週間配送 4 週（金塊 4 次）
+76|Plata: 15 canjes (eventos)|Bạc: đổi 15 lần (sự kiện)|銀塊 15 次（活動）
+77|15 canjes de plata: caza de recompensas ×6, oro relámpago II ×6, tiro al blanco ×3.|15 lần đổi bạc: săn thưởng ×6, vàng chớp nhoáng II ×6, bách phát bách trúng ×3.|銀塊 15 次：賞金狩獵 6 次、閃金 II 6 次、百發百中 3 次。
+78|Si tienes excedente: objetivos extra|Nếu còn dư: mục tiêu bổ sung|若有餘裕：額外目標
+79|Añade objetivos opcionales por orden de prioridad.|Thêm mục tiêu tùy chọn theo thứ tự ưu tiên.|依推薦優先順序加入選用目標。
+80|Alcanzar 1.000 de bonificación de oro relámpago|Mục tiêu thưởng vàng chớp nhoáng 1.000|閃金獎勵達 1,000
+81|Añadir 2 canjes de tiro al blanco|Thêm 2 lần bách phát bách trúng|追加百發百中 2 次
+82|Recomendaciones orientativas. Usa primero los vales de pase. Según la referencia, los vales de preparación de guerra no se combinan con oro. Ajusta según tus ingresos y canjes.|Đề xuất tham khảo. Dùng phiếu thẻ trước. Theo tài liệu, phiếu chuẩn bị chiến tranh và vàng không dùng chung. Điều chỉnh theo thu nhập và số lần đổi.|參考兌換建議。優先使用通行證兌換券；依資料，戰爭準備券與金塊不可併用。依本月收入及已兌換次數調整。
+83|Artículos para comprar con oro|Vật phẩm mua bằng vàng|可用金塊購買的商品
+84|Ofertas semanales, entregas mensuales y semanales|Ưu đãi tuần, giao tháng và tuần|本週推薦、月間及週間配送
+85|Ofertas de la semana|Ưu đãi tuần này|本週推薦
+86|Paquete especial de petróleo|Gói dầu đặc biệt|石油特惠禮包
+87|Medalla de sabiduría|Huy chương trí tuệ|智慧勳章
+88|Paquete económico de investigación de armamento|Gói ưu đãi nghiên cứu vũ trang|兵裝研究優惠禮包
+89|Paquete de certificados de entrenamiento|Gói chứng nhận huấn luyện|訓練證明書禮包
+90|Mejora de base|Cường hóa căn cứ|基地強化
+91|Paquete de prueba de cooperación|Gói chứng nhận phối hợp|聯動證明禮包
+92|Paquete de fragmentos universales Dominator|Gói mảnh đa năng Dominator|支配者通用碎片禮包
+93|Paquete de piezas de dron|Gói linh kiện drone|無人機零件禮包
+94|Paquete de engranajes de dron|Gói bánh răng drone|無人機齒輪禮包
+95|Paquete semanal de chips de habilidad|Gói chip kỹ năng giới hạn tuần|每週限定技能晶片禮包
+96|Entrega mensual prémium|Giao hàng tháng cao cấp|尊享月間配送
+97|Paquete de entregas semanales|Gói giao tuần trọn bộ|週間配送一鍵購買
+98|Entrega semanal de núcleos de armamento|Giao lõi vũ trang hàng tuần|兵裝核心週間配送
+99|Entrega semanal de engranajes de dron|Giao bánh răng drone hàng tuần|無人機齒輪週間配送
+100|Entrega semanal de piezas de dron|Giao linh kiện drone hàng tuần|無人機零件週間配送
+101|Entrega semanal de EXP|Giao EXP hàng tuần|EXP 週間配送
+102|Entrega semanal de monedas|Giao xu hàng tuần|金幣週間配送
+103|Entrega mensual|Giao hàng tháng|月間配送
+104|Entrega semanal|Giao hàng tuần|週間配送
+105|Aspectos de base y personalización|Skin căn cứ và tùy chỉnh|基地造型與自訂
+106|Paquete de personalización (1.000 monedas)|Gói xu tùy chỉnh (1.000 xu)|自訂幣禮包（特級・1,000 枚）
+107|Paquete de personalización (500 monedas)|Gói xu tùy chỉnh (500 xu)|自訂幣禮包（特級・500 枚）
+108|Elegir paquete de personalización|Chọn gói xu tùy chỉnh|選擇自訂幣禮包
+109|comprueba las existencias en el juego|kiểm tra số lượng thực tế trong game|實際剩餘量請於遊戲內確認
+110|Tras reponer|Sau khi bổ sung|補貨後
+111|Límite semanal orientativo|Giới hạn tuần tham khảo|本週參考上限
+112|Restante esta semana|Còn lại tuần này|本週剩餘
+113|Comprar con oro|Mua bằng vàng|以金塊購買
+114|Cómo usar la lista de deseos|Cách dùng danh sách mong muốn|願望清單使用方法
+115|Lista de deseos|Danh sách mong muốn|願望清單
+116|Añade un deseo e introduce el nombre del artículo u objetivo.|Thêm mong muốn và nhập tên vật phẩm hoặc mục tiêu.|加入願望並輸入物品或目標名稱。
+117|Introduce la cantidad de materiales necesarios, no el número de canjes.|Nhập số nguyên liệu cần, không phải số lần đổi.|輸入所需材料數量，而非兌換次數。
+118|Los materiales que posees se descuentan automáticamente.|Nguyên liệu đang có được tự động trừ đi.|自動扣除持有材料。
+119|Pulsa Editar para cambiar la prioridad o borrar un objetivo.|Dùng Sửa để đổi ưu tiên hoặc xóa mục tiêu.|透過編輯調整優先度或刪除目標。
+120|Ejemplo: 2 pases avanzados y 2 prémium cada mes:|Ví dụ: mỗi tháng cần 2 thẻ cao cấp và 2 thẻ đặc cấp:|範例：每月想要高級及特級通行證各 2 張：
+121|Nombre: pases avanzados y prémium|Tên: thẻ cao cấp và đặc cấp|名稱：高級與特級通行證
+122|Pase avanzado|Thẻ cao cấp|高級通行證
+123|Pase prémium|Thẻ đặc cấp|特級通行證
+124|Si no tienes ninguno, necesitas 5.000×2 + 20.000×2 = 50.000 cristales.|Nếu chưa có, cần 5.000×2 + 20.000×2 = 50.000 pha lê.|若持有量為 0，需要 5,000×2 + 20,000×2 = 50,000 晶石。
+125|El máximo mensual indica el número y cantidad máximos de canjes. Los canjes realizados reducen el límite.|MAX tháng là số lần và số lượng tối đa mỗi tháng. Đổi rồi sẽ trừ khỏi giới hạn.|月間 MAX 是每月可兌換的最大次數與數量，已兌換次數會扣除。
+126|Pases (3 avanzados, 2 prémium + 2.000 de oro)|Thẻ (3 cao cấp, 2 đặc cấp + 2.000 vàng)|通行證（高級 3、特級 2＋金塊 2,000）
+127|20 vales de preparación de guerra|20 phiếu gói chuẩn bị chiến tranh|戰爭準備禮包兌換券 20 張
+128|Eventos (75.000 de plata)|Sự kiện (75.000 bạc)|活動（銀塊 75,000）
+129|Plata para eventos (17 canjes)|Bạc cho sự kiện (17 lần đổi)|活動用銀塊（17 次）
+130|12.000 de oro (24 canjes)|12.000 vàng (24 lần đổi)|金塊 12,000（24 次）
+131|Comprado|Đã mua|已購買
+132|Comprar tras canjear oro|Mua sau khi đổi vàng|兌換金塊後可購買
+133|Se puede comprar con oro|Có thể mua bằng vàng|可用金塊購買
+134|Canje posible|Có thể đổi|可兌換
+135|Ya disponible|Đã có|已持有
+136|Límite de canje insuficiente|Giới hạn đổi không đủ|兌換上限不足
+137|Cristales insuficientes|Không đủ pha lê|晶石不足
+138|En espera|Chờ|待處理
+139|Objetivo de compra alcanzado|Đã đạt mục tiêu mua|購買目標達成
+140|Sin objetivo|Chưa đặt mục tiêu|尚未設定目標
+141|Aún no hay deseos|Chưa có mong muốn|尚無願望
+142|Elige arriba un objetivo para comenzar.|Chọn mục tiêu phía trên để bắt đầu.|先從上方選擇目標。
+143|Añadir mi propio deseo|Thêm mong muốn riêng|自行加入願望
+144|Límites mensuales de canje|Giới hạn đổi hàng tháng|每月兌換上限
+145|Todos los artículos y canjes restantes|Tất cả vật phẩm và lượt đổi còn lại|所有商品與剩餘兌換次數
+146|Vale de entrega semanal completa|Phiếu đổi gói giao tuần|週間配送一鍵兌換券
+147|Vale de pase avanzado|Phiếu đổi thẻ cao cấp|高級通行證兌換券
+148|Vale de pase prémium|Phiếu đổi thẻ đặc cấp|特級通行證兌換券
+149|Vale de paquete de preparación de guerra|Phiếu đổi gói chuẩn bị chiến tranh|戰爭準備禮包兌換券
+150|Paquete de preparación de guerra|Gói chuẩn bị chiến tranh|戰爭準備禮包
+151|100 diamantes|100 kim cương|100 鑽石
+152|Acelerador de 1 hora|Tăng tốc 1 giờ|1 小時加速
+153|Cristal bruto|Pha lê thô|晶石原石
+154|Los cristales brutos no se registran (solo referencia)|Không theo dõi pha lê thô (chỉ tham khảo)|晶石原石不納入管理（僅供參考）
+155|Materiales necesarios|Nguyên liệu cần thiết|所需材料
+156|Necesario, disponible, faltante y canjes|Cần, đang có, thiếu và số lần đổi|需求、持有、不足與兌換次數
+157|Canjes necesarios / restantes este mes. El rojo indica exceso del límite.|Lượt đổi cần / còn lại tháng này. Màu đỏ là vượt giới hạn.|所需兌換次數／本月剩餘次數。紅色代表超過上限。
+158|Canjes y compras recomendados|Đổi và mua đề xuất|推薦兌換與購買
+159|Cómo leer las recomendaciones|Cách xem đề xuất|如何閱讀推薦
+160|Se compara el coste con el presupuesto mensual, teniendo en cuenta materiales y límites.|So sánh pha lê cần với ngân sách tháng, có tính nguyên liệu đang có và giới hạn.|比較所需晶石與本月預算，並考量持有材料及上限。
+161|Si necesitas 50.000 y puedes gastar 70.000, sobran 20.000.|Nếu cần 50.000 và có thể dùng 70.000, dư 20.000.|需要 50,000、可用 70,000 時，顯示餘裕 20,000。
+162|Si hay déficit, se priorizan los deseos de arriba abajo. El botón de recomendación rellena las cantidades. Confirma solo canjes reales.|Nếu thiếu, ưu tiên danh sách từ trên xuống. Nút đề xuất tự điền số lần đổi. Chỉ xác nhận giao dịch thực tế.|不足時由願望清單上方優先。推薦按鈕自動填入次數，請只確認實際兌換。
+163|Compras con oro (esta semana)|Mua bằng vàng (tuần này)|金塊購買商品（本週）
+164|Rellenar canjes recomendados|Điền số lần đổi đề xuất|自動填入推薦兌換
+165|Confirma solo los artículos realmente canjeados o comprados.|Chỉ xác nhận vật phẩm thực sự đã đổi hoặc mua.|僅確認實際兌換或購買的物品。
+166|Añade objetivos para ver recomendaciones aquí.|Thêm mục tiêu để xem đề xuất tại đây.|加入目標後顯示推薦。
+167|Registro de canjes|Ghi nhận đổi vật phẩm|兌換紀錄
+168|Registra canjes y compras reales con oro.|Ghi lại các lần đổi và mua bằng vàng thực tế.|記錄實際兌換及金塊購買。
+169|Cómo registrar canjes|Cách ghi lại giao dịch đổi|兌換紀錄方法
+170|Busca el artículo que realmente canjeaste en el juego.|Tìm vật phẩm đã đổi thực tế trong game.|找出遊戲中實際兌換的商品。
+171|Usa +/− para elegir el número de canjes.|Dùng +/− chọn số lần đổi.|使用 +/− 設定兌換次數。
+172|Introduce una fecha o nota si lo necesitas.|Nhập ngày hoặc ghi chú nếu cần.|視需要輸入日期或備註。
+173|Revisa el total y saldo final, luego pulsa Registrar canje.|Kiểm tra tổng và số dư sau ghi, rồi nhấn Ghi giao dịch.|確認合計與記錄後餘額，再按下記錄兌換。
+174|Confirma para actualizar automáticamente el registro y los saldos.|Xác nhận để tự cập nhật sổ và số dư.|確認後自動更新紀錄與餘額。
+175|Un canje da 500 de oro por 5.000 cristales. Para dos canjes, pulsa + dos veces.|1 lần đổi được 500 vàng với 5.000 pha lê. Đổi 2 lần thì nhấn + hai lần.|1 次兌換以 5,000 晶石取得 500 金塊，兌換 2 次按兩下 +。
+176|Recibes 1.000 de oro y gastas 10.000 cristales. De un saldo de 50.000 quedan 40.000.|Nhận 1.000 vàng, dùng 10.000 pha lê. Số dư 50.000 còn 40.000.|獲得 1,000 金塊、消耗 10,000 晶石，50,000 餘額變為 40,000。
+177|El número restante indica los canjes disponibles este mes. No se registran aceleradores con cristales brutos.|Lượt còn lại là số lần có thể đổi tháng này. Không theo dõi tăng tốc bằng pha lê thô.|剩餘次數表示本月還可兌換的次數。晶石原石的加速不納入管理。
+178|Cómo registrar compras con oro|Cách ghi nhận mua bằng vàng|如何記錄金塊購買
+179|Abre una categoría y registra las compras reales. Solo se gasta oro, no cristales.|Mở danh mục và ghi số lần mua thực tế. Chỉ trừ vàng, không trừ pha lê trực tiếp.|開啟金塊購買分類並輸入實際購買次數。只消耗金塊，不直接減少晶石。
+180|Una entrega mensual cuesta 2.500 de oro. Si falta oro, registra primero el oro obtenido en el canje de cristales.|Mua gói tháng một lần ghi chi 2.500 vàng. Nếu thiếu, ghi lượt đổi vàng từ pha lê trước.|月間配送購買 1 次記錄支出 2,500 金塊。若不足，先記錄晶石兌換金塊。
+181|Editar materiales y oro de pago|Sửa nguyên liệu và vàng nạp|編輯持有材料與付費金塊
+182|Tienda de canje de cristales|Cửa hàng đổi pha lê|晶石兌換所
+183|Canjear con cristales|Đổi bằng pha lê|以晶石兌換
+184|Artículos comprables con oro|Vật phẩm mua bằng vàng|金塊購買商品
+185|Referencia: 30 nov.–6 dic. de 2026. Las ofertas y límites semanales pueden cambiar.|Tham khảo: 30/11–6/12/2026. Ưu đãi và giới hạn tuần có thể thay đổi.|參考：2026 年 11 月 30 日至 12 月 6 日。每週推薦商品及上限可能變動。
+186|Fecha de canje o compra|Ngày đổi hoặc mua|兌換／購買日期
+187|Nota (opcional)|Ghi chú (tùy chọn)|備註（選填）
+188|Total del canje|Tổng đổi|兌換合計
+189|Saldo tras registrar|Số dư sau ghi|記錄後餘額
+190|Registrar canje o compra|Ghi nhận đổi hoặc mua|記錄兌換／購買
+191|Registro de gastos|Sổ chi tiêu|記帳簿
+192|Consulta ingresos de cristales y gastos de cristales y oro.|Xem thu nhập pha lê, chi pha lê và vàng.|查看晶石收入及晶石／金塊支出。
+193|Saldos actuales|Số dư hiện tại|目前餘額
+194|Recibí cristales|Đã nhận pha lê|收到晶石
+195|Registrar ingresos|Ghi thu nhập|記錄收入
+196|Canjeé o compré|Đã đổi hoặc mua|已兌換／購買
+197|Registrar gastos|Ghi chi tiêu|記錄支出
+198|Cómo usar el registro|Cách sử dụng sổ chi tiêu|記帳簿使用方法
+199|Consulta ingresos y gastos mensuales. Los canjes confirmados se añaden automáticamente sin volver a introducirlos.|Xem thu chi tháng. Giao dịch đã xác nhận tự được thêm, không cần nhập lại.|查看月間收支與既有紀錄。已確認兌換自動加入，不需重複輸入。
+200|Usa Registrar ingresos para añadir cristales recibidos.|Dùng Ghi thu nhập để nhập pha lê thực nhận.|使用記錄收入登錄實際收到的晶石。
+201|Filtra por todos, ingresos o gastos.|Lọc Tất cả, Thu nhập hoặc Chi tiêu.|依全部、收入或支出篩選。
+202|Elimina registros incorrectos y añade los correctos.|Xóa bản ghi sai và nhập lại chính xác.|刪除錯誤紀錄並重新輸入正確資料。
+203|Si recibes 6.500 cristales de VS, regístralos como ingreso.|Nếu nhận 6.500 pha lê từ VS, ghi thu nhập 6.500.|若 VS 獲得 6,500 晶石，記錄收入 6,500。
+204|Dos canjes de oro registran automáticamente 10.000 cristales gastados. El neto es −3.500.|Đổi vàng 2 lần tự ghi chi 10.000 pha lê. Thu chi ròng −3.500.|金塊兌換 2 次自動記錄支出 10,000 晶石，淨收支為 −3,500。
+205|Los datos se guardan en este navegador y no se sincronizan entre dispositivos.|Dữ liệu lưu trong trình duyệt này, không đồng bộ giữa thiết bị.|資料留在此瀏覽器，不會跨裝置同步。
+206|Resumen mensual|Tổng kết tháng|月間收支
+207|Ingresos de cristales|Thu nhập pha lê|晶石收入
+208|Gastos de cristales|Chi pha lê|晶石支出
+209|Oro recibido por canje|Vàng nhận từ đổi|兌換取得金塊
+210|Gastos de oro|Chi vàng|金塊支出
+211|Ingreso neto de cristales|Thu pha lê ròng|晶石淨收支
+212|El oro se calcula por separado. Introduce el oro de pago en materiales.|Vàng tính riêng. Nhập vàng nạp ở mục nguyên liệu.|金塊獨立統計。付費金塊可於持有材料輸入。
+213|Transacciones|Lịch sử giao dịch|紀錄清單
+214|Aún no hay registros este mes.|Tháng này chưa có bản ghi.|本月尚無紀錄。
+215|Usa los botones de arriba para añadir registros.|Dùng nút phía trên để thêm bản ghi.|使用上方按鈕新增紀錄。
+216|Editar objetivo de compra|Sửa mục tiêu mua|編輯購買目標
+217|Define cuántas veces deseas comprar este artículo con oro.|Đặt số lần muốn mua vật phẩm bằng vàng.|設定以金塊購買此商品的次數。
+218|Número total de compras objetivo|Tổng số lần mua mục tiêu|目標購買次數（合計）
+219|Oro restante necesario|Vàng còn thiếu|剩餘所需金塊
+220|Guardar|Lưu|儲存
+221|Subir prioridad|Tăng ưu tiên|提高優先度
+222|Bajar prioridad|Giảm ưu tiên|降低優先度
+223|Eliminar este objetivo|Xóa mục tiêu này|刪除此目標
+224|Volver|Quay lại|返回
+225|Materiales de canje disponibles|Nguyên liệu đổi đang có|持有兌換材料
+226|El oro y los vales disponibles se restan de tus necesidades.|Vàng và phiếu đang có được trừ khỏi nhu cầu.|從需求扣除持有的金塊及兌換券。
+227|Ejemplo de materiales disponibles|Ví dụ nguyên liệu đang có|持有材料輸入範例
+228|Introduce el oro, plata y vales exactos que muestra el juego.|Nhập đúng số vàng, bạc và phiếu hiển thị trong game.|輸入遊戲中目前持有的金塊、銀塊及券。
+229|Si tu base necesita 3.000 de oro y posees 1.000, introduce 1.000. Faltan 2.000 (4 canjes, 20.000 cristales).|Nếu căn cứ cần 3.000 vàng và có 1.000, nhập 1.000. Cần thêm 2.000 (4 lần đổi, 20.000 pha lê).|若基地目標需 3,000 金塊，已有 1,000，輸入 1,000，尚需 2,000（4 次兌換、20,000 晶石）。
+230|Los canjes aumentan las existencias. Actualiza aquí las cantidades reales cuando uses materiales.|Giao dịch đổi tăng vật phẩm đang có. Cập nhật số thực tế tại đây khi đã dùng nguyên liệu.|兌換紀錄會增加持有量。於遊戲使用材料後請更新實際數量。
+231|Oro normal (unidades)|Vàng thường (cái)|一般金塊（個）
+232|Oro normal|Vàng thường|一般金塊
+233|Oro obtenido por canje de cristales, etc. Introduce el oro de pago aparte.|Vàng từ đổi pha lê, v.v. Nhập vàng nạp riêng bên dưới.|以晶石兌換等方式取得的金塊，付費金塊請另填下方。
+234|Oro de pago (comprado)|Vàng nạp (từ mua trả phí)|付費取得的金塊
+235|No cuentes el mismo oro dos veces. Ambos se suman al calcular; el oro normal se consume primero.|Không nhập trùng vàng thường. Tính chung; khi ghi chi sẽ dùng vàng thường trước.|請勿與一般金塊重複計入。規劃時合併，記錄時優先消耗一般金塊。
+236|Guardar existencias|Lưu số đang có|儲存持有量
+237|Los canjes aumentan los materiales disponibles. Actualízalos aquí cuando los uses.|Giao dịch đổi tăng nguyên liệu đang có. Dùng rồi thì cập nhật tại đây.|兌換會增加材料持有量。使用後請於此更新。
+238|Registrar ingresos|Ghi thu nhập|記錄收入
+239|Añade al registro los cristales que recibiste.|Thêm pha lê thực nhận vào sổ.|將實際收到的晶石加入記帳簿。
+240|Ejemplo de ingreso|Ví dụ ghi thu nhập|收入記錄範例
+241|Introduce solo los cristales recibidos realmente.|Chỉ nhập pha lê thực sự đã nhận.|只輸入實際收到的晶石。
+242|Fecha: hoy|Ngày: hôm nay|日期：今天
+243|Origen: recompensa de duelo VS|Nguồn: thưởng đấu VS|來源：VS 對決獎勵
+244|Cantidad recibida|Số đã nhận|獲得數量
+245|La cantidad se suma al saldo actual.|Số lượng được cộng vào số dư hiện tại.|數量會加入目前餘額。
+246|Origen|Nguồn|來源
+247|Fábrica diaria|Nhà máy hằng ngày|每日工廠
+248|Recompensa por derrotar al jefe|Thưởng tiêu diệt boss pha lê|晶石 Boss 擊敗獎勵
+249|Recompensa de daño al jefe|Thưởng sát thương boss pha lê|晶石 Boss 傷害獎勵
+250|Recompensa del duelo VS|Thưởng đấu VS|VS 對決獎勵
+251|Regalo del desarrollador (ingreso extra)|Quà từ nhà phát hành (thu nhập thêm)|官方贈送（額外收入）
+252|Otro|Khác|其他
+253|Personaliza tu cartera.|Tùy chỉnh sổ tay của bạn.|依喜好自訂記帳簿。
+254|Color del tema|Màu giao diện|主題色
+255|Tema|Giao diện|主題
+256|Saldo inicial y objetivo|Số dư ban đầu và mục tiêu|初始餘額與目標
+257|Introduce el saldo inicial. Los ingresos y gastos lo actualizan automáticamente.|Nhập số dư ban đầu. Thu chi sau đó tự cập nhật.|輸入開始記錄時的持有量，後續收支自動更新。
+258|Cristales iniciales|Pha lê ban đầu|初始晶石
+259|Cristales para ahorrar|Pha lê muốn tiết kiệm|想保留的晶石
+260|Gestión de datos|Quản lý dữ liệu|資料管理
+261|Los registros se guardan en el navegador, sin sincronización ni conexión al juego.|Dữ liệu lưu tại trình duyệt, không đồng bộ thiết bị hay liên kết game.|紀錄儲存於瀏覽器，不會跨裝置同步或連接遊戲。
+262|Copia de seguridad JSON|Sao lưu JSON|JSON 備份
+263|Botones grandes para registrar fácilmente.|Nút lớn, dễ ghi chép.|大按鈕，輕鬆記錄。
+264|Tus saldos actuales|Số dư hiện tại của bạn|目前持有量
+265|Introducir o editar saldos|Nhập hoặc sửa số dư|輸入／修改持有量
+266|Elige tu plan|Chọn kế hoạch|選擇計畫
+267|¿Qué quieres canjear este mes?|Tháng này bạn muốn đổi gì?|這個月想兌換什麼？
+268|Plan básico recomendado|Kế hoạch cơ bản đề xuất|基本推薦計畫
+269|Prioriza plata, preparación de guerra y oro (~305.000 cristales)|Ưu tiên bạc, chuẩn bị chiến tranh và vàng (~305.000 pha lê)|優先銀塊、戰爭準備及金塊（約 305,000 晶石）
+270|Prioridad: pases y eventos|Ưu tiên thẻ và sự kiện|通行證與活動優先
+271|Prioriza pases, entregas semanales y eventos (~270.000 cristales)|Ưu tiên thẻ, giao tuần và sự kiện (~270.000 pha lê)|優先通行證、週間配送及活動（約 270,000 晶石）
+272|Objetivo: aspecto de base|Mục tiêu skin căn cứ|目標：基地造型
+273|Elegir artículos por mi cuenta|Tự chọn vật phẩm|自行選擇商品
+274|Registra artículos sin elegir un plan|Ghi vật phẩm không cần chọn kế hoạch|不選計畫，直接記錄兌換商品
+275|Usar el plan actual|Dùng kế hoạch hiện tại|使用目前計畫
+276|Elige desde tus deseos existentes|Chọn từ danh sách mong muốn hiện tại|使用已設定的願望
+277|¿Solo quieres registrar?|Chỉ muốn ghi chép?|只想記錄？
+278|Ver el registro|Xem sổ chi tiêu|查看記帳簿
+279|Para calcular ingresos, ahorro y materiales en detalle, cambia arriba al modo detallado.|Muốn tính chi tiết thu nhập, tiết kiệm và nguyên liệu, chọn Chế độ chi tiết phía trên.|若需詳細計算收入、儲蓄及材料，請切換上方的詳細計算。
+280|Selecciona lo que has canjeado|Chọn vật phẩm đã đổi|選擇已兌換物品
+281|Usa + para elegir cuántas veces canjeaste o compraste.|Dùng + chọn số lần đã đổi hoặc mua trong game.|使用 + 選擇遊戲內實際兌換／購買次數。
+282|Plan elegido|Kế hoạch đã chọn|已選計畫
+283|Artículos para canjear o comprar|Vật phẩm cần đổi hoặc mua|兌換／購買商品
+284|Rellenar cantidades sugeridas|Điền số lượng đề xuất|填入推薦次數
+285|Las recomendaciones cubren hasta fin de mes. Ajusta solo a los canjes reales.|Đề xuất đến cuối tháng. Chỉnh đúng số lần đổi thực tế.|推薦為月底前預估，請調整為實際兌換次數。
+286|Abre para seleccionar artículos|Mở để chọn vật phẩm|開啟選擇商品
+287|Cambiar fecha o nota (opcional)|Sửa ngày hoặc ghi chú (tùy chọn)|修改日期或備註（選填）
+288|Cantidad a gastar|Số lượng sẽ dùng|消耗數量
+289|Tras registrar|Sau khi ghi|記錄後
+290|Finalizar y registrar|Hoàn tất và ghi lại|完成並記錄
+291|Introduce tus saldos|Nhập số dư|輸入持有量
+292|Introduce las cantidades indicadas en el juego.|Nhập số lượng hiển thị trong game.|輸入遊戲畫面顯示的數量。
+293|Oro de pago (0 si no tienes)|Vàng nạp (0 nếu không có)|付費金塊（沒有則填 0）
+294|No incluyas el mismo oro en ambos campos.|Không nhập cùng lượng vàng vào cả hai ô.|請勿於兩欄重複輸入相同金塊。
+295|Registra los cristales recibidos realmente.|Ghi pha lê thực sự đã nhận.|記錄實際收到的晶石。
+296|Cristales recibidos|Pha lê đã nhận|收到晶石數量
+297|Consulta las transacciones registradas.|Xem các giao dịch đã ghi.|查看已記錄交易。
+298|Aún no hay registros.|Chưa có bản ghi.|尚無紀錄。
+299|Ver resumen mensual detallado|Xem tổng kết tháng chi tiết|查看詳細月間收支
+300|Añadir un deseo|Thêm mong muốn|新增願望
+301|Añade un deseo para ver detalles.|Thêm mong muốn để xem chi tiết.|加入願望後顯示詳情。
+302|Editar un deseo|Sửa mong muốn|編輯願望
+303|Introduce el oro, vales y demás materiales necesarios.|Nhập vàng, phiếu và nguyên liệu cần thiết.|輸入所需金塊、券及其他材料。
+304|Nombre del artículo u objetivo|Tên vật phẩm hoặc mục tiêu|商品或目標名稱
+305|Materiales necesarios|Nguyên liệu cần thiết|所需材料
+306|Introduce las cantidades del juego. Deja en 0 los materiales no necesarios.|Nhập số lượng yêu cầu trong game. Không cần thì để 0.|依遊戲需求輸入數量，不需要的維持 0。
+307|Añade un objetivo para ver los detalles.|Thêm mục tiêu để xem chi tiết.|加入目標後顯示詳情。
+308|Eliminar este registro|Xóa bản ghi này|刪除此紀錄
+309|Mes a mostrar|Tháng hiển thị|顯示月份
+310|Ejemplo: aspecto de base, pases mensuales|Ví dụ: skin căn cứ, thẻ tháng|範例：基地造型、每月通行證
+311|Ejemplo: oro para una base|Ví dụ: vàng mua skin căn cứ|範例：購買基地用金塊
+312|Este objetivo ya está añadido.|Mục tiêu này đã được thêm.|此目標已加入。
+313|Selecciona los artículos canjeados o comprados.|Chọn các vật phẩm đã đổi hoặc mua.|請選擇已兌換／購買的商品。
+314|Selecciona los artículos canjeados.|Chọn vật phẩm đã đổi.|請選擇已兌換的商品。
+315|Has superado el límite mensual de canje.|Bạn đã vượt giới hạn đổi tháng này.|已超過本月兌換上限。
+316|Has superado el límite de compra de referencia.|Bạn đã vượt giới hạn mua tham khảo.|已超過參考購買上限。
+317|Introduce al menos un material necesario.|Nhập ít nhất một nguyên liệu cần.|請輸入至少一項所需材料。
+318|No tienes suficientes cristales.|Số dư pha lê không đủ.|持有晶石不足。
+319|Oro insuficiente. Comprueba tus existencias o los canjes de oro.|Không đủ vàng. Kiểm tra số đang có hoặc đổi vàng.|金塊不足，請確認持有量或兌換金塊。
+320|Selecciona una fecha.|Chọn ngày.|請選擇日期。
+321|¿Eliminar este objetivo?|Xóa mục tiêu này?|刪除此目標？
+322|¿Eliminar este registro?|Xóa bản ghi này?|刪除此紀錄？
+323|¿Sustituir tus deseos por este plan recomendado? Tus registros y existencias se conservan.|Thay danh sách mong muốn bằng kế hoạch đề xuất? Bản ghi và số dư vẫn giữ nguyên.|將願望清單換成此推薦計畫？紀錄及持有量不會改變。
+324|¿Sustituir tus deseos por este plan? Los registros y saldos se conservan.|Thay danh sách mong muốn bằng kế hoạch này? Bản ghi và số dư vẫn giữ nguyên.|將願望清單換成此計畫？紀錄及餘額不會改變。
+325|¿Realizaste estos canjes o compras en el juego?|Bạn đã thực sự đổi hoặc mua trong game chưa?|您已在遊戲內實際兌換／購買嗎？
+326|Guardar en el registro.|Lưu vào sổ chi tiêu.|儲存至記帳簿。
+327| reducir| giảm|減少
+328| aumentar| tăng|增加
+329|Disponible|Có thể dùng|可用
+330|Cantidad necesaria|Số cần|所需數量
+331|Canjes|Số lần đổi|兌換次數
+332|Máximo mensual|Tối đa tháng|每月最大
+333|Restante este mes|Còn lại tháng này|本月剩餘
+334|Excedente|Còn dư|餘裕
+335|Disponible|Có thể dùng|可用
+336|Restante|Còn lại|剩餘
+337|Máximo|Tối đa|最大
+338|Necesario|Cần|需求
+339|Disponible|Đang có|持有
+340|Faltante|Thiếu|不足
+341|Referencia|Tham khảo|參考
+342|Plan|Kế hoạch|計畫
+343|Plan|Kế hoạch|計畫
+344|Canje|Đổi|兌換
+345|Compra|Mua|購買
+346|Historial|Lịch sử|紀錄
+347|Registro|Ghi|記錄
+348|Añadir|Thêm|新增
+349|Editar|Sửa|編輯
+350|Eliminar|Xóa|刪除
+351|Materiales|Nguyên liệu|材料
+352|Recibido|Nhận|取得
+353|Todos|Tất cả|全部
+354|Ingresos|Thu nhập|收入
+355|Gastos|Chi tiêu|支出
+356|Fecha|Ngày|日期
+357|Nota|Ghi chú|備註
+358|Cristales|Pha lê|晶石
+359|Oro|Vàng|金塊
+360|Plata|Bạc|銀塊
+361|Caza de recompensas|Săn thưởng|賞金狩獵
+362|Oro relámpago|Vàng chớp nhoáng|閃金
+363|Tiro al blanco|Bách phát bách trúng|百發百中
+364| canjes| lần đổi|次兌換
+365| / día| / ngày|個／日
+366| / canje| / lần đổi|／次
+367| / día| / ngày|／日
+368| unidades| cái|個
+369| vales| phiếu|張
+370| veces| lần|次
+371| artículos| vật phẩm|項商品
+372| registros| bản ghi|筆
+373| mes| tháng|月
+374| día| ngày|日
+375| año| năm|年
+376|Ejemplo: |Ví dụ: |範例：
+`;
+const primaryLanguageKeys=i18nRows.trim().split('\n').map(row=>row.split('|')[0]);
+for(const row of extraLanguageRows.trim().split('\n')){const [index,es,vi,tw]=row.split('|');const key=primaryLanguageKeys[Number(index)-1];if(key&&es!==undefined&&vi!==undefined&&tw!==undefined)Object.assign(languageTable[key],{es,vi,'zh-TW':tw})}
+const previousLocaleText=localizeText;localizeText=function(value,lang=s.language){if(!['es','vi','zh-TW'].includes(lang))return previousLocaleText(value,lang);let str=String(value??'');str=str.replace(/^(\s*)(\d{4})年\s*(\d{1,2})月(\s*)$/g,(_,a,y,m,b)=>{const d=new Date(Date.UTC(Number(y),Number(m)-1,1));return a+new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',timeZone:'UTC'}).format(d)+b});str=str.replace(/1回で\s*([\d,]+)(個|枚)入手/g,(_,n,u)=>lang==='es'?`${n} ${u==='枚'?'vales':'unidades'} por canje`:lang==='vi'?`Nhận ${n} ${u==='枚'?'phiếu':'cái'} mỗi lần đổi`:`每次兌換取得 ${n} ${u==='枚'?'張':'個'}`);return str.replace(languagePattern,k=>languageTable[k][lang]??languageTable[k].en??k)};
+languageButtons=function(){return `<div class="lang-switch" data-no-translate aria-label="Language">${[['ja','🇯🇵 日本語'],['en','🇺🇸 English'],['ko','🇰🇷 한국어'],['es','🇪🇸 Español'],['vi','🇻🇳 Tiếng Việt'],['zh-TW','🇹🇼 繁體中文']].map(([code,label])=>`<button class="${s.language===code?'active':''}" aria-pressed="${s.language===code}" onclick="switchLanguage('${code}')">${label}</button>`).join('')}</div>`};
+const oldTopUpLanguage=goldTopUpText;goldTopUpText=function(){const translations={es:{lack:'Oro insuficiente',needed:'Canjes adicionales',count:'veces',extra:'Cristales necesarios',action:'Canjear oro faltante con cristales',note:'Realiza el canje en el juego antes de registrarlo.',limit:'El límite mensual de canje de oro es insuficiente.',crystal:'Cristales insuficientes.',done:'Canje de oro añadido',get:'Oro que recibirás'},vi:{lack:'Không đủ vàng',needed:'Số lượt đổi thêm',count:'lần',extra:'Pha lê cần',action:'Đổi vàng còn thiếu bằng pha lê',note:'Hãy đổi trong game trước khi ghi lại.',limit:'Giới hạn đổi vàng tháng này không đủ.',crystal:'Không đủ pha lê.',done:'Đã thêm lượt đổi vàng',get:'Vàng sẽ nhận'},'zh-TW':{lack:'金塊不足',needed:'額外兌換',count:'次',extra:'所需晶石',action:'使用晶石兌換不足的金塊',note:'請先在遊戲內完成兌換再記錄。',limit:'本月金塊兌換上限不足。',crystal:'晶石不足。',done:'已加入金塊兌換',get:'預計獲得'}};return translations[s.language]||oldTopUpLanguage()};
 render();
 </script></body></html>
